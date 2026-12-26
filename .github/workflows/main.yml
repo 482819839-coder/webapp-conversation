@@ -1,6 +1,6 @@
 name: Update pnpm lockfile
 
-on:
+"on":
   workflow_dispatch:
   push:
     paths:
