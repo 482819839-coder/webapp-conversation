@@ -21,9 +21,12 @@ export const getLocaleOnServer = async (): Promise<Locale> => {
     const headersList = await headers()
     headersList.forEach((value, key) => (negotiatorHeaders[key] = value))
     // Use negotiator and intl-localematcher to get best locale
+        // Use negotiator and intl-localematcher to get best locale
     languages = new Negotiator({ headers: negotiatorHeaders }).languages().filter((language) => language !== '*')
+  }
 
   // match locale
+  
   const matchedLocale = match(languages, locales, i18n.defaultLocale) as Locale
   return matchedLocale
 }
