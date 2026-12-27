@@ -22,14 +22,9 @@ const Header: FC<IHeaderProps> = ({
       <div></div>
       <div className='flex items-center space-x-2'>
         {false && <AppIcon size="small" />}
-        
+        <div></div>
       </div>
-      {isMobile
-        ? (
-          <div className='flex items-center justify-center h-8 w-8 cursor-pointer' onClick={() => onCreateNewChat?.()} >
-            <PencilSquareIcon className="h-4 w-4 text-gray-500" />
-          </div>)
-        : <div></div>}
+      
     </div>
   )
 }
