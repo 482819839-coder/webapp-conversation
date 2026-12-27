@@ -65,7 +65,11 @@ const Welcome: FC<IWelcomeProps> = ({
       setInputs(savedInputs)
     }
   }, [savedInputs])
-
+useEffect(() => {
+  if (!hasSetInputs && !hasVar) {
+    onStartChat({})
+  }
+}, [hasSetInputs, hasVar])
   const highLightPromoptTemplate = (() => {
     if (!promptConfig) { return '' }
     const res = promptConfig.prompt_template.replace(regex, (match, p1) => {
