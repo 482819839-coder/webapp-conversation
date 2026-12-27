@@ -6,7 +6,7 @@ const translation = {
   },
   chat: {
     newChat: 'New chat',
-    newChatDefaultName: 'New conversation',
+    newChatDefaultName: '',
     openingStatementTitle: 'Opening statement',
     powerBy: 'Powered by',
     prompt: 'Prompt',
