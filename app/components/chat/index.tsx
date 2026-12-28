@@ -180,6 +180,7 @@ useEffect(() => {
   }
 
     
+  
   return (
     <div className={cn(!feedbackDisabled && 'px-3.5', 'h-full')}>
 
@@ -201,35 +202,34 @@ useEffect(() => {
 
       {/* Chat List */}
       <div className="h-full min-h-0 overflow-y-auto overscroll-contain">
-  <div className="min-h-full flex flex-col justify-end gap-[30px] pb-[180px]">
-    {chatList.map((item) => {
-        {chatList.map((item) => {
-          if (item.isAnswer) {
-            const isLast = item.id === chatList[chatList.length - 1].id
+        <div className="min-h-full flex flex-col justify-end gap-[30px] pb-[110px]">
+          {chatList.map((item) => {
+            if (item.isAnswer) {
+              const isLast = item.id === chatList[chatList.length - 1].id
+              return (
+                <Answer
+                  key={item.id}
+                  item={item}
+                  feedbackDisabled={true}
+                  onFeedback={onFeedback}
+                  isResponding={isResponding && isLast}
+                  suggestionClick={suggestionClick}
+                />
+              )
+            }
+
             return (
-              <Answer
+              <Question
                 key={item.id}
-                item={item}
-                feedbackDisabled={true}
-                onFeedback={onFeedback}
-                isResponding={isResponding && isLast}
-                suggestionClick={suggestionClick}
+                id={item.id}
+                content={item.content}
+                useCurrentUserAvatar={useCurrentUserAvatar}
+                imgSrcs={(item.message_files && item.message_files.length > 0) ? item.message_files.map(item => item.url) : []}
               />
             )
-          }
-
-          return (
-            <Question
-              key={item.id}
-              id={item.id}
-              content={item.content}
-              useCurrentUserAvatar={useCurrentUserAvatar}
-              imgSrcs={(item.message_files && item.message_files.length > 0) ? item.message_files.map(item => item.url) : []}
-            />
-          )
-                })}
-  </div>
-</div>
+          })}
+        </div>
+      </div>
 
       {!isHideSendInput && (
         <div
@@ -319,4 +319,5 @@ useEffect(() => {
 }
 
 export default React.memo(Chat)
+
 
