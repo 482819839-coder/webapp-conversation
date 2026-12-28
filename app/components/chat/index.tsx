@@ -180,7 +180,15 @@ const Chat: FC<IChatProps> = ({
   className='fixed bottom-0 left-1/2 -translate-x-1/2 pc:ml-[122px] tablet:ml-[96px] mobile:ml-0 pc:w-[794px] tablet:w-[794px] max-w-full mobile:w-full px-3.5'
   style={{ zIndex: 99999 }}
 >
-            <div className='relative p-[5.5px] max-h-[150px] bg-white border border-gray-300 rounded-2xl shadow-[0_4px_18px_rgba(0,0,0,0.14)] overflow-y-auto'>
+            <div
+  className='relative p-[5.5px] max-h-[150px] rounded-2xl overflow-y-auto'
+  style={{
+    backgroundColor: '#FFFFFF',
+    border: '2px solid #333333',
+    boxShadow: '0 4px 18px rgba(0,0,0,0.2)',
+    minHeight: '56px',
+  }}
+>
               {
                 visionConfig?.enabled && (
                   <>
