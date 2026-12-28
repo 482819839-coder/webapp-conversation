@@ -57,6 +57,22 @@ const Chat: FC<IChatProps> = ({
   const isUseInputMethod = useRef(false)
 
   const [query, setQuery] = React.useState('')
+  const [isKeyboardOpen, setIsKeyboardOpen] = React.useState(false)
+
+useEffect(() => {
+  const viewport = window.visualViewport
+  if (!viewport) return
+
+  const updateKeyboard = () => {
+    setIsKeyboardOpen(window.innerHeight - viewport.height > 150)
+  }
+
+  viewport.addEventListener('resize', updateKeyboard)
+
+  return () => {
+    viewport.removeEventListener('resize', updateKeyboard)
+  }
+}, [])
   const queryRef = useRef('')
 
   const handleContentChange = (e: any) => {
