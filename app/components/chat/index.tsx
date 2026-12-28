@@ -200,7 +200,9 @@ useEffect(() => {
       </div>
 
       {/* Chat List */}
-      <div className="h-full min-h-0 overflow-y-auto overscroll-contain space-y-[30px] pb-[180px]">
+      <div className="h-full min-h-0 overflow-y-auto overscroll-contain">
+  <div className="min-h-full flex flex-col justify-end gap-[30px] pb-[180px]">
+    {chatList.map((item) => {
         {chatList.map((item) => {
           if (item.isAnswer) {
             const isLast = item.id === chatList[chatList.length - 1].id
@@ -225,8 +227,9 @@ useEffect(() => {
               imgSrcs={(item.message_files && item.message_files.length > 0) ? item.message_files.map(item => item.url) : []}
             />
           )
-        })}
-      </div>
+                })}
+  </div>
+</div>
 
       {!isHideSendInput && (
         <div
