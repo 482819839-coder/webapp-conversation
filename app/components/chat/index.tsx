@@ -57,7 +57,7 @@ const Chat: FC<IChatProps> = ({
   const isUseInputMethod = useRef(false)
 
   const [query, setQuery] = React.useState('')
-  const [isKeyboardOpen, setIsKeyboardOpen] = React.useState(false)
+  const [inputBottom, setInputBottom] = React.useState(55)
 
 useEffect(() => {
   const viewport = window.visualViewport
