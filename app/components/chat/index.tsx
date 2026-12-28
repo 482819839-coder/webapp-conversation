@@ -200,7 +200,7 @@ useEffect(() => {
         {debugInfo}
       </div>
 
-            {/* Chat List */}
+                 {/* Chat List */}
       <div className="h-full min-h-0 overflow-y-auto overscroll-contain space-y-[30px] pb-[180px]">
         {chatList.map((item) => {
           if (item.isAnswer) {
@@ -228,19 +228,6 @@ useEffect(() => {
           )
         })}
       </div>
-
-            return (
-              <Question
-                key={item.id}
-                id={item.id}
-                content={item.content}
-                useCurrentUserAvatar={useCurrentUserAvatar}
-                imgSrcs={(item.message_files && item.message_files.length > 0) ? item.message_files.map(item => item.url) : []}
-              />
-            )
-          })}
-        </div>
-
       {!isHideSendInput && (
         <div
           className="fixed left-1/2 -translate-x-1/2 pc:ml-[122px] tablet:ml-[96px] mobile:ml-0 pc:w-[794px] tablet:w-[794px] max-w-full mobile:w-full px-3.5"
