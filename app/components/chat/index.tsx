@@ -261,8 +261,6 @@ useEffect(() => {
                 onChange={handleContentChange}
                 onKeyUp={handleKeyUp}
                 onKeyDown={handleKeyDown}
-                onFocus={() => setIsKeyboardOpen(true)}
-onBlur={() => setIsKeyboardOpen(false)}
                 autoSize
               />
               <div className="absolute bottom-2 right-6 flex items-center h-8">
