@@ -235,7 +235,6 @@ useEffect(() => {
             )
           })}
         </div>
-      </div>
 
       {!isHideSendInput && (
         <div
