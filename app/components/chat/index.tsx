@@ -73,7 +73,7 @@ useEffect(() => {
     )
 
     if (keyboardHeight > 150) {
-      setInputBottom(keyboardHeight + 8)
+      setInputBottom(8)
     }
     else {
       setInputBottom(55)
