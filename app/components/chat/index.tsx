@@ -244,6 +244,8 @@ useEffect(() => {
   position: 'fixed',
   zIndex: 100000,
   bottom: `${inputBottom}px`,
+  transform: 'translate3d(0, 0, 0)',
+  willChange: 'transform',
 }}
         >
           <div
