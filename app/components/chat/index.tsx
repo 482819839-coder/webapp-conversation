@@ -88,7 +88,7 @@ useEffect(() => {
     viewport.removeEventListener('resize', updateKeyboard)
     viewport.removeEventListener('scroll', updateKeyboard)
   }
-}, []))
+}, [])
   const queryRef = useRef('')
 
   const handleContentChange = (e: any) => {
