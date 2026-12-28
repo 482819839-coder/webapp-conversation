@@ -208,7 +208,7 @@ useEffect(() => {
             return <Answer
               key={item.id}
               item={item}
-              feedbackDisabled={feedbackDisabled}
+              feedbackDisabled={true}
               onFeedback={onFeedback}
               isResponding={isResponding && isLast}
               suggestionClick={suggestionClick}
