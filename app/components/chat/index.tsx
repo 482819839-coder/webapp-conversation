@@ -188,7 +188,7 @@ useEffect(() => {
       <div
         style={{
           position: 'fixed',
-          top: '10px',
+          top: '80px',
           left: '10px',
           zIndex: 999999,
           background: 'yellow',
