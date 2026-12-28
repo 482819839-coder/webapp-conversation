@@ -201,7 +201,13 @@ useEffect(() => {
       </div>
 
       {/* Chat List */}
-      <div className="h-full min-h-0 overflow-y-auto overscroll-contain">
+      <div
+  className="overflow-y-auto overscroll-contain"
+  style={{
+    height: `calc(100% - ${inputBottom + 70}px)`,
+    paddingBottom: '12px',
+  }}
+>
         <div className="min-h-full flex flex-col justify-end gap-[30px] pb-[110px]">
           {chatList.map((item) => {
             if (item.isAnswer) {
