@@ -177,7 +177,7 @@ const Chat: FC<IChatProps> = ({
       {
         !isHideSendInput && (
           <div
-  className='fixed bottom-[70px] left-1/2 -translate-x-1/2 pc:ml-[122px] tablet:ml-[96px] mobile:ml-0 pc:w-[794px] tablet:w-[794px] max-w-full mobile:w-full px-3.5'
+  className='fixed bottom-[20px] left-1/2 -translate-x-1/2 pc:ml-[122px] tablet:ml-[96px] mobile:ml-0 pc:w-[794px] tablet:w-[794px] max-w-full mobile:w-full px-3.5'
   style={{ zIndex: 99999 }}
 >
             <div
