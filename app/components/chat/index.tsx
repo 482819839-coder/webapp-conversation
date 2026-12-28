@@ -66,6 +66,9 @@ useEffect(() => {
 
   const updateKeyboard = () => {
     const keyboardHeight = window.innerHeight - viewport.height - viewport.offsetTop
+    setDebugInfo(
+  `窗口高度: ${window.innerHeight} | 可视高度: ${Math.round(viewport.height)} | 偏移: ${Math.round(viewport.offsetTop)} | 键盘高度: ${Math.round(keyboardHeight)}`
+)
 
     if (keyboardHeight > 150) {
       setInputBottom(keyboardHeight + 8)
