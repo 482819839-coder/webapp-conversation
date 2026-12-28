@@ -57,7 +57,7 @@ const Chat: FC<IChatProps> = ({
   const isUseInputMethod = useRef(false)
 
   const [query, setQuery] = React.useState('')
-  const [inputBottom, setInputBottom] = React.useState(55)
+  const [inputBottom, setInputBottom] = React.useState(0)
   const [debugInfo, setDebugInfo] = React.useState('')
 
 useEffect(() => {
@@ -66,27 +66,24 @@ useEffect(() => {
     return
 
   const updateKeyboard = () => {
-    const keyboardHeight = viewport.offsetTop
-
-    setDebugInfo(
-      `窗口高度: ${window.innerHeight} | 可视高度: ${Math.round(viewport.height)} | 偏移: ${Math.round(viewport.offsetTop)} | 键盘高度: ${Math.round(keyboardHeight)}`
+    const keyboardHeight = Math.max(
+      0,
+      window.innerHeight - viewport.height - viewport.offsetTop,
     )
 
-    if (keyboardHeight > 150) {
-      setInputBottom(20)
-    }
-    else {
-      setInputBottom(55)
-    }
+    setInputBottom(keyboardHeight > 150 ? keyboardHeight + 8 : 0)
   }
 
   viewport.addEventListener('resize', updateKeyboard)
   viewport.addEventListener('scroll', updateKeyboard)
+  window.addEventListener('resize', updateKeyboard)
+
   updateKeyboard()
 
   return () => {
     viewport.removeEventListener('resize', updateKeyboard)
     viewport.removeEventListener('scroll', updateKeyboard)
+    window.removeEventListener('resize', updateKeyboard)
   }
 }, [])
   const queryRef = useRef('')
