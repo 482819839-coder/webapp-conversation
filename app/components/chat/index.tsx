@@ -62,13 +62,15 @@ const Chat: FC<IChatProps> = ({
 
 useEffect(() => {
   const viewport = window.visualViewport
-  if (!viewport) return
+  if (!viewport)
+    return
 
   const updateKeyboard = () => {
     const keyboardHeight = window.innerHeight - viewport.height - viewport.offsetTop
+
     setDebugInfo(
-  `窗口高度: ${window.innerHeight} | 可视高度: ${Math.round(viewport.height)} | 偏移: ${Math.round(viewport.offsetTop)} | 键盘高度: ${Math.round(keyboardHeight)}`
-)
+      `窗口高度: ${window.innerHeight} | 可视高度: ${Math.round(viewport.height)} | 偏移: ${Math.round(viewport.offsetTop)} | 键盘高度: ${Math.round(keyboardHeight)}`
+    )
 
     if (keyboardHeight > 150) {
       setInputBottom(keyboardHeight + 8)
@@ -86,7 +88,7 @@ useEffect(() => {
     viewport.removeEventListener('resize', updateKeyboard)
     viewport.removeEventListener('scroll', updateKeyboard)
   }
-}, [])
+}, []))
   const queryRef = useRef('')
 
   const handleContentChange = (e: any) => {
