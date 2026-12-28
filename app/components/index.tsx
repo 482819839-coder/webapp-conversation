@@ -31,26 +31,7 @@ const Main: FC<IMainProps> = () => {
   const { t } = useTranslation()
   const media = useBreakpoints()
   const isMobile = media === MediaType.mobile
-  const [mobileViewportHeight, setMobileViewportHeight] = useState(0)
-
-useEffect(() => {
-  const viewport = window.visualViewport
-
-  const updateHeight = () => {
-    setMobileViewportHeight(viewport?.height || window.innerHeight)
-  }
-
-  updateHeight()
-
-  viewport?.addEventListener('resize', updateHeight)
-  window.addEventListener('resize', updateHeight)
-
-  return () => {
-    viewport?.removeEventListener('resize', updateHeight)
-    window.removeEventListener('resize', updateHeight)
-  }
-}, [])
-  const hasSetAppConfig = APP_ID && API_KEY
+   const hasSetAppConfig = APP_ID && API_KEY
 
   /*
   * app info
@@ -690,14 +671,7 @@ useEffect(() => {
           </div>
         )}
         {/* main */}
-        <div
-  className="flex-grow flex flex-col min-h-0 overflow-x-hidden"
-  style={{
-    height: mobileViewportHeight
-      ? `${mobileViewportHeight - 48}px`
-      : 'calc(100vh - 3rem)',
-  }}
->
+        <div className="flex-grow flex flex-col h-[calc(100vh_-_3rem)] overflow-x-hidden">
           <ConfigSence
             conversationName={conversationName}
             hasSetInputs={hasSetInputs}
