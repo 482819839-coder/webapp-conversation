@@ -671,7 +671,7 @@ const Main: FC<IMainProps> = () => {
           </div>
         )}
         {/* main */}
-        <div className='flex-grow flex flex-col h-[calc(100vh_-_3rem)] "overflow-x-hidden">
+        <div className="flex-grow flex flex-col h-[calc(100vh_-_3rem)] overflow-x-hidden">
           <ConfigSence
             conversationName={conversationName}
             hasSetInputs={hasSetInputs}
