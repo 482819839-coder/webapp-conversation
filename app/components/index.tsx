@@ -687,30 +687,31 @@ const Main: FC<IMainProps> = () => {
    {
   hasSetInputs && (
     <div
-      className="relative grow pc:w-[794px] max-w-full mobile:w-full pb-[180px] mx-auto mb-3.5"
-      ref={chatListDomRef}
-      style={{
-        backgroundImage: `url('/51F9AC97-B625-4994-84FE-82E1FFB25074.png')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundAttachment: 'fixed',
-      }}
-    >
-      <Chat
-                  chatList={chatList}
-                  onSend={handleSend}
-                  onFeedback={handleFeedback}
-                  isResponding={isResponding}
-                  checkCanSend={checkCanSend}
-                  visionConfig={visionConfig}
-                  fileConfig={fileConfig}
-                />
-              </div>)
-          }
-        </div>
-      </div>
-    </div>
-  )
+  className="relative grow pc:w-[794px] max-w-full mobile:w-full pb-[180px] mx-auto mb-3.5"
+  ref={chatListDomRef}
+>
+  <div
+    aria-hidden="true"
+    className="fixed inset-0 pointer-events-none z-0"
+    style={{
+      backgroundImage: "url('/51F9AC97-B625-4994-84FE-82E1FFB25074.png')",
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundRepeat: 'no-repeat',
+    }}
+  />
+  <div className="relative z-10">
+    <Chat
+      chatList={chatList}
+      onSend={handleSend}
+      onFeedback={handleFeedback}
+      isResponding={isResponding}
+      checkCanSend={checkCanSend}
+      visionConfig={visionConfig}
+      fileConfig={fileConfig}
+    />
+  </div>
+</div>)
 }
 
 export default React.memo(Main)
