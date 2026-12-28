@@ -684,19 +684,19 @@ const Main: FC<IMainProps> = () => {
             onInputsChange={setCurrInputs}
           ></ConfigSence>
 
-          {
-            hasSetInputs && (
-              <div
-  className="relative grow pc:w-[794px] max-w-full mobile:w-full pb-[180px] mx-auto mb-3.5"
-  ref={chatListDomRef}
-  style={{
-    backgroundImage: "url('/51F9AC97-B625-4994-84FE-82E1FFB25074.png')",
-    backgroundSize: 'cover',
-    backgroundPosition: 'center',
+   {
+  hasSetInputs && (
+    <div
+      className="relative grow pc:w-[794px] max-w-full mobile:w-full pb-[180px] mx-auto mb-3.5"
+      ref={chatListDomRef}
+      style={{
+        backgroundImage: `url('/51F9AC97-B625-4994-84FE-82E1FFB25074.png')`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
         backgroundAttachment: 'fixed',
-  }}
->
-                <Chat
+      }}
+    >
+      <Chat
                   chatList={chatList}
                   onSend={handleSend}
                   onFeedback={handleFeedback}
