@@ -58,6 +58,7 @@ const Chat: FC<IChatProps> = ({
 
   const [query, setQuery] = React.useState('')
   const [inputBottom, setInputBottom] = React.useState(55)
+  const [debugInfo, setDebugInfo] = React.useState('')
 
 useEffect(() => {
   const viewport = window.visualViewport
