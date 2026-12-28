@@ -66,7 +66,7 @@ useEffect(() => {
     return
 
   const updateKeyboard = () => {
-    const keyboardHeight = window.innerHeight - viewport.height - viewport.offsetTop
+    const keyboardHeight = viewport.offsetTop
 
     setDebugInfo(
       `窗口高度: ${window.innerHeight} | 可视高度: ${Math.round(viewport.height)} | 偏移: ${Math.round(viewport.offsetTop)} | 键盘高度: ${Math.round(keyboardHeight)}`
