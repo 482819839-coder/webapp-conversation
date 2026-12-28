@@ -179,6 +179,27 @@ useEffect(() => {
 
   return (
     <div className={cn(!feedbackDisabled && 'px-3.5', 'h-full')}>
+      return (
+  <div className={cn(!feedbackDisabled && 'px-3.5', 'h-full')}>
+
+    {/* 临时键盘检测区域 */}
+    <div
+      style={{
+        position: 'fixed',
+        top: '10px',
+        left: '10px',
+        zIndex: 999999,
+        background: 'yellow',
+        color: 'black',
+        padding: '8px',
+        fontSize: '12px',
+      }}
+    >
+      {debugInfo}
+    </div>
+
+    {/* Chat List */}
+    <div className="h-full min-h-0 overflow-y-auto overscroll-contain space-y-[30px] pb-[180px]">
       {/* Chat List */}
       <div className="h-full min-h-0 overflow-y-auto overscroll-contain space-y-[30px] pb-[180px]">
         {chatList.map((item) => {
