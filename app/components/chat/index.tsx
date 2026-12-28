@@ -202,7 +202,7 @@ useEffect(() => {
 
       {/* Chat List */}
       <div
-  className="overflow-y-auto overscroll-contain"
+  className="relative z-0 overflow-y-auto overscroll-contain"
   style={{
     height: `calc(100% - ${inputBottom + 70}px)`,
     paddingBottom: '12px',
@@ -241,7 +241,8 @@ useEffect(() => {
         <div
           className="fixed left-1/2 -translate-x-1/2 pc:ml-[122px] tablet:ml-[96px] mobile:ml-0 pc:w-[794px] tablet:w-[794px] max-w-full mobile:w-full px-3.5"
           style={{
-            zIndex: 99999,
+            position: 'relative',
+zIndex: 100000,
             bottom: `${inputBottom}px`,
           }}
         >
