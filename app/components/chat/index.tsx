@@ -200,29 +200,34 @@ useEffect(() => {
         {debugInfo}
       </div>
 
-      {/* Chat List */}
-      <div
-  className="overflow-y-auto overscroll-contain"
-  style={{
-    height: `calc(100% - ${inputBottom + 70}px)`,
-    paddingBottom: '12px',
-  }}
->
-        
-          {chatList.map((item) => {
-            if (item.isAnswer) {
-              const isLast = item.id === chatList[chatList.length - 1].id
-              return (
-                <Answer
-                  key={item.id}
-                  item={item}
-                  feedbackDisabled={true}
-                  onFeedback={onFeedback}
-                  isResponding={isResponding && isLast}
-                  suggestionClick={suggestionClick}
-                />
-              )
-            }
+            {/* Chat List */}
+      <div className="h-full min-h-0 overflow-y-auto overscroll-contain space-y-[30px] pb-[180px]">
+        {chatList.map((item) => {
+          if (item.isAnswer) {
+            const isLast = item.id === chatList[chatList.length - 1].id
+            return (
+              <Answer
+                key={item.id}
+                item={item}
+                feedbackDisabled={true}
+                onFeedback={onFeedback}
+                isResponding={isResponding && isLast}
+                suggestionClick={suggestionClick}
+              />
+            )
+          }
+
+          return (
+            <Question
+              key={item.id}
+              id={item.id}
+              content={item.content}
+              useCurrentUserAvatar={useCurrentUserAvatar}
+              imgSrcs={(item.message_files && item.message_files.length > 0) ? item.message_files.map(item => item.url) : []}
+            />
+          )
+        })}
+      </div>
 
             return (
               <Question
