@@ -711,7 +711,13 @@ const Main: FC<IMainProps> = () => {
       fileConfig={fileConfig}
     />
   </div>
-</div>)
+          </div>
+        )
+      }
+    </div>
+  </div>
+</div>
+  )
 }
 
 export default React.memo(Main)
