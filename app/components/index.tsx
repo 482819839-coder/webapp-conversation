@@ -693,6 +693,7 @@ const Main: FC<IMainProps> = () => {
     backgroundImage: "url('/51F9AC97-B625-4994-84FE-82E1FFB25074.png')",
     backgroundSize: 'cover',
     backgroundPosition: 'center',
+        backgroundAttachment: 'fixed',
   }}
 >
                 <Chat
