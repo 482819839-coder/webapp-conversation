@@ -179,135 +179,141 @@ useEffect(() => {
     handleSend()
   }
 
-    return (
+    
+  return (
     <div className={cn(!feedbackDisabled && 'px-3.5', 'h-full')}>
 
-       {/* 临时键盘检测区域 */}
-    <div
-      style={{
-        position: 'fixed',
-        top: '10px',
-        left: '10px',
-        zIndex: 999999,
-        background: 'yellow',
-        color: 'black',
-        padding: '8px',
-        fontSize: '12px',
-      }}
-    >
-      {debugInfo}
-    </div>
+      {/* 临时键盘检测区域 */}
+      <div
+        style={{
+          position: 'fixed',
+          top: '10px',
+          left: '10px',
+          zIndex: 999999,
+          background: 'yellow',
+          color: 'black',
+          padding: '8px',
+          fontSize: '12px',
+        }}
+      >
+        {debugInfo}
+      </div>
 
-    {/* Chat List */}
-    <div className="h-full min-h-0 overflow-y-auto overscroll-contain space-y-[30px] pb-[180px]">
       {/* Chat List */}
       <div className="h-full min-h-0 overflow-y-auto overscroll-contain space-y-[30px] pb-[180px]">
         {chatList.map((item) => {
           if (item.isAnswer) {
             const isLast = item.id === chatList[chatList.length - 1].id
-            return <Answer
-              key={item.id}
-              item={item}
-              feedbackDisabled={true}
-              onFeedback={onFeedback}
-              isResponding={isResponding && isLast}
-              suggestionClick={suggestionClick}
-            />
+            return (
+              <Answer
+                key={item.id}
+                item={item}
+                feedbackDisabled={true}
+                onFeedback={onFeedback}
+                isResponding={isResponding && isLast}
+                suggestionClick={suggestionClick}
+              />
+            )
           }
+
           return (
             <Question
               key={item.id}
               id={item.id}
               content={item.content}
               useCurrentUserAvatar={useCurrentUserAvatar}
-              imgSrcs={(item.message_files && item.message_files?.length > 0) ? item.message_files.map(item => item.url) : []}
+              imgSrcs={(item.message_files && item.message_files.length > 0) ? item.message_files.map(item => item.url) : []}
             />
           )
         })}
       </div>
-      {
-        !isHideSendInput && (
+
+      {!isHideSendInput && (
+        <div
+          className="fixed left-1/2 -translate-x-1/2 pc:ml-[122px] tablet:ml-[96px] mobile:ml-0 pc:w-[794px] tablet:w-[794px] max-w-full mobile:w-full px-3.5"
+          style={{
+            zIndex: 99999,
+            bottom: `${inputBottom}px`,
+          }}
+        >
           <div
-  className='fixed  left-1/2 -translate-x-1/2 pc:ml-[122px] tablet:ml-[96px] mobile:ml-0 pc:w-[794px] tablet:w-[794px] max-w-full mobile:w-full px-3.5'
-  style={{
-  zIndex: 99999,
-  bottom:`${inputBottom}px`,
-}}
->
-            <div
-  className='relative p-[5.5px] max-h-[150px] rounded-2xl overflow-y-auto'
-  style={{
-    backgroundColor: '#FFFFFF',
-    border: '2px solid #333333',
-    boxShadow: '0 4px 18px rgba(0,0,0,0.2)',
-    minHeight: '56px',
-  }}
->
-              {
-                visionConfig?.enabled && (
-                  <>
-                    <div className='absolute bottom-2 left-2 flex items-center'>
-                      <ChatImageUploader
-                        settings={visionConfig}
-                        onUpload={onUpload}
-                        disabled={files.length >= visionConfig.number_limits}
-                      />
-                      <div className='mx-1 w-[1px] h-4 bg-black/5' />
-                    </div>
-                    <div className='pl-[52px]'>
-                      <ImageList
-                        list={files}
-                        onRemove={onRemove}
-                        onReUpload={onReUpload}
-                        onImageLinkLoadSuccess={onImageLinkLoadSuccess}
-                        onImageLinkLoadError={onImageLinkLoadError}
-                      />
-                    </div>
-                  </>
-                )
-              }
-              {
-                fileConfig?.enabled && (
-                  <div className={`${visionConfig?.enabled ? 'pl-[52px]' : ''} mb-1`}>
-                    <FileUploaderInAttachmentWrapper
-                      fileConfig={fileConfig}
-                      value={attachmentFiles}
-                      onChange={setAttachmentFiles}
-                    />
-                  </div>
-                )
-              }
-              <Textarea
-                className={`
-                  block w-full px-2 pr-[118px] py-[7px] leading-5 max-h-none text-base text-gray-800 placeholder:text-gray-400 outline-none appearance-none resize-none bg-transparent
-                  ${visionConfig?.enabled && 'pl-12'}
-                `}
-                value={query}
-                onChange={handleContentChange}
-                onKeyUp={handleKeyUp}
-                onKeyDown={handleKeyDown}
-                autoSize
-              />
-              <div className="absolute bottom-2 right-6 flex items-center h-8">
-                <div className={`${s.count} mr-3 h-5 leading-5 text-sm bg-gray-50 text-gray-500 px-2 rounded`}>{query.trim().length}</div>
-                <Tooltip
-                  selector='send-tip'
-                  htmlContent={
-                    <div>
-                      <div>{t('common.operation.send')} Enter</div>
-                      <div>{t('common.operation.lineBreak')} Shift Enter</div>
-                    </div>
-                  }
-                >
-                  <div className={`${s.sendBtn} w-8 h-8 cursor-pointer rounded-md`} onClick={handleSend}></div>
-                </Tooltip>
+            className="relative p-[5.5px] max-h-[150px] rounded-2xl overflow-y-auto"
+            style={{
+              backgroundColor: '#FFFFFF',
+              border: '2px solid #333333',
+              boxShadow: '0 4px 18px rgba(0,0,0,0.2)',
+              minHeight: '56px',
+            }}
+          >
+            {visionConfig?.enabled && (
+              <>
+                <div className="absolute bottom-2 left-2 flex items-center">
+                  <ChatImageUploader
+                    settings={visionConfig}
+                    onUpload={onUpload}
+                    disabled={files.length >= visionConfig.number_limits}
+                  />
+                  <div className="mx-1 w-[1px] h-4 bg-black/5" />
+                </div>
+                <div className="pl-[52px]">
+                  <ImageList
+                    list={files}
+                    onRemove={onRemove}
+                    onReUpload={onReUpload}
+                    onImageLinkLoadSuccess={onImageLinkLoadSuccess}
+                    onImageLinkLoadError={onImageLinkLoadError}
+                  />
+                </div>
+              </>
+            )}
+
+            {fileConfig?.enabled && (
+              <div className={`${visionConfig?.enabled ? 'pl-[52px]' : ''} mb-1`}>
+                <FileUploaderInAttachmentWrapper
+                  fileConfig={fileConfig}
+                  value={attachmentFiles}
+                  onChange={setAttachmentFiles}
+                />
               </div>
+            )}
+
+            <Textarea
+              className={`
+                block w-full px-2 pr-[118px] py-[7px] leading-5 max-h-none text-base text-gray-800 placeholder:text-gray-400 outline-none appearance-none resize-none bg-transparent
+                ${visionConfig?.enabled && 'pl-12'}
+              `}
+              value={query}
+              onChange={handleContentChange}
+              onKeyUp={handleKeyUp}
+              onKeyDown={handleKeyDown}
+              autoSize
+            />
+
+            <div className="absolute bottom-2 right-6 flex items-center h-8">
+              <div className={`${s.count} mr-3 h-5 leading-5 text-sm bg-gray-50 text-gray-500 px-2 rounded`}>
+                {query.trim().length}
+              </div>
+              <Tooltip
+                selector="send-tip"
+                htmlContent={
+                  <div>
+                    <div>{t('common.operation.send')} Enter</div>
+                    <div>{t('common.operation.lineBreak')} Shift Enter</div>
+                  </div>
+                }
+              >
+                <div
+                  className={`${s.sendBtn} w-8 h-8 cursor-pointer rounded-md`}
+                  onClick={handleSend}
+                />
+              </Tooltip>
             </div>
           </div>
-        )
-      }
+        </div>
+      )}
     </div>
   )
 }
 
 export default React.memo(Chat)
+
