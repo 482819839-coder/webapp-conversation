@@ -64,13 +64,23 @@ useEffect(() => {
   if (!viewport) return
 
   const updateKeyboard = () => {
-    setIsKeyboardOpen(window.innerHeight - viewport.height > 150)
+    const keyboardHeight = window.innerHeight - viewport.height - viewport.offsetTop
+
+    if (keyboardHeight > 150) {
+      setInputBottom(keyboardHeight + 8)
+    }
+    else {
+      setInputBottom(55)
+    }
   }
 
   viewport.addEventListener('resize', updateKeyboard)
+  viewport.addEventListener('scroll', updateKeyboard)
+  updateKeyboard()
 
   return () => {
     viewport.removeEventListener('resize', updateKeyboard)
+    viewport.removeEventListener('scroll', updateKeyboard)
   }
 }, [])
   const queryRef = useRef('')
