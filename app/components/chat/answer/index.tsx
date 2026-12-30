@@ -1,5 +1,6 @@
-import MessageTranslation from './message-translation'
 'use client'
+
+import MessageTranslation from './message-translation'
 import type { FC } from 'react'
 import type { FeedbackFunc } from '../type'
 import type { ChatItem, MessageRating, VisionFile } from '@/types/app'
