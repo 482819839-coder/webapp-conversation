@@ -653,16 +653,8 @@ const Main: FC<IMainProps> = () => {
   if (!APP_ID || !APP_INFO || !promptConfig) { return <Loading type='app' /> }
 
   return (
-    <div className='relative isolate bg-gray-100'>
-  {hasSetInputs && (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat"
-      style={{
-        backgroundImage: "url('/51F9AC97-B625-4994-84FE-82E1FFB25074.png')",
-      }}
-    />
-  )}
+    <div className='relative isolate min-h-[100dvh] bg-transparent'>
+  
       <Header
         title={APP_INFO.title}
         isMobile={isMobile}
