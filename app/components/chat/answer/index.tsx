@@ -1,4 +1,4 @@
-
+import MessageTranslation from './message-translation'
 'use client'
 import type { FC } from 'react'
 import type { FeedbackFunc } from '../type'
@@ -199,7 +199,9 @@ const Answer: FC<IAnswerProps> = ({
                 </div>
               )}
             </div>
-            <div className="absolute top-[-14px] right-[-14px] flex flex-row justify-end gap-1">
+            {!isAgentMode && (
+  <MessageTranslation content={content} isResponding={isResponding} />
+)}<div className="absolute top-[-14px] right-[-14px] flex flex-row justify-end gap-1">
               {!feedbackDisabled && !item.feedbackDisabled && renderItemOperation()}
               {!feedbackDisabled && renderFeedbackRating(feedback?.rating)}
             </div>
