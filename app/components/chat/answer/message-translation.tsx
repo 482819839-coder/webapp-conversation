@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactNode, PointerEvent as ReactPointerEvent } from 'react'
+import type { ReactNode } from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
@@ -21,6 +21,9 @@ export default function MessageTranslation({ content, isResponding, children }: 
   const requestRef = useRef<AbortController | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const start = useRef({ x: 0, y: 0 })
+  const pressed = useRef(false)
+  const touching = useRef(false)
+  const openedAt = useRef(0)
   const wasStreaming = useRef(!!isResponding)
   const lastAuto = useRef('')
 
@@ -102,19 +105,31 @@ export default function MessageTranslation({ content, isResponding, children }: 
 
   const openMenu = (x: number, y: number) => {
     cancelPress()
+    window.getSelection()?.removeAllRanges()
+    openedAt.current = performance.now()
     setMenu({
       x: Math.max(8, Math.min(x, window.innerWidth - 204)),
       y: Math.max(8, Math.min(y, window.innerHeight - 150)),
     })
   }
 
-  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (isResponding || !content.trim() || e.button !== 0
-      || (e.target as Element).closest('a,button,input,textarea,select'))
+  const beginPress = (x: number, y: number, target: EventTarget | null, touch = false) => {
+    if (isResponding || !content.trim()
+      || (target instanceof Element && target.closest('a,button,input,textarea,select')))
       return
     cancelPress()
-    start.current = { x: e.clientX, y: e.clientY }
-    timer.current = setTimeout(() => openMenu(start.current.x, start.current.y), 550)
+    pressed.current = false
+    start.current = { x, y }
+    timer.current = setTimeout(() => {
+      pressed.current = true
+      if (!touch)
+        openMenu(x, y)
+    }, 550)
+  }
+
+  const movePress = (x: number, y: number) => {
+    if (Math.hypot(x - start.current.x, y - start.current.y) > 10)
+      cancelPress()
   }
 
   const changeAuto = () => {
@@ -142,19 +157,58 @@ export default function MessageTranslation({ content, isResponding, children }: 
   return (
     <>
       <div
-        style={enabled ? { WebkitTouchCallout: 'none', userSelect: 'none' } : undefined}
-        onPointerDown={onPointerDown}
-        onPointerMove={(e) => {
-          if (Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y) > 10)
+        style={enabled ? { WebkitTouchCallout: 'none', WebkitUserSelect: 'none', userSelect: 'none' } : undefined}
+        onTouchStart={(e) => {
+          if (e.touches.length === 1) {
+            const touch = e.touches[0]
+            touching.current = true
+            beginPress(touch.clientX, touch.clientY, e.target, true)
+          }
+        }}
+        onTouchMove={(e) => {
+          if (e.touches.length === 1)
+            movePress(e.touches[0].clientX, e.touches[0].clientY)
+          else
             cancelPress()
+        }}
+        onTouchEnd={() => {
+          touching.current = false
+          cancelPress()
+          if (pressed.current) {
+            const { x, y } = start.current
+            setTimeout(() => openMenu(x, y), 60)
+          }
+        }}
+        onTouchCancel={() => {
+          touching.current = false
+          pressed.current = false
+          cancelPress()
+        }}
+        onPointerDown={(e) => {
+          if (e.pointerType === 'mouse' && e.button === 0)
+            beginPress(e.clientX, e.clientY, e.target)
+        }}
+        onPointerMove={(e) => {
+          if (e.pointerType === 'mouse')
+            movePress(e.clientX, e.clientY)
         }}
         onPointerUp={cancelPress}
         onPointerCancel={cancelPress}
         onPointerLeave={cancelPress}
+        onClickCapture={(e) => {
+          if (pressed.current) {
+            pressed.current = false
+            e.preventDefault()
+            e.stopPropagation()
+          }
+        }}
         onContextMenu={(e) => {
           if (enabled && !(e.target as Element).closest('a,button,input,textarea,select')) {
             e.preventDefault()
-            openMenu(e.clientX, e.clientY)
+            if (!touching.current && !pressed.current) {
+              pressed.current = true
+              openMenu(e.clientX || start.current.x, e.clientY || start.current.y)
+            }
           }
         }}
       >
@@ -165,8 +219,12 @@ export default function MessageTranslation({ content, isResponding, children }: 
       {show && <div className="ml-2 mt-2 whitespace-pre-wrap break-words rounded-xl bg-gray-100 px-4 py-3 text-sm">{translation}</div>}
       {menu && createPortal(
         <div
-          style={{ position: 'fixed', inset: 0, zIndex: 2147483647 }}
-          onClick={() => setMenu(null)}
+          style={{ position: 'fixed', inset: 0, zIndex: 2147483647, WebkitTouchCallout: 'none', WebkitUserSelect: 'none', userSelect: 'none' }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget && performance.now() - openedAt.current > 350)
+              setMenu(null)
+          }}
+          onMouseDown={e => e.preventDefault()}
           onContextMenu={e => e.preventDefault()}
         >
           <div
