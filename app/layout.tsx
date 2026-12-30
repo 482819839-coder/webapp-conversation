@@ -1,4 +1,10 @@
+import type { Viewport } from 'next'
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+}
 import { getLocaleOnServer } from '@/i18n/server'
 
 import './styles/globals.css'
@@ -22,7 +28,7 @@ const LocaleLayout = async ({
       </head>
       <body className="h-full">
         <div className="overflow-x-auto">
-          <div className="w-screen h-screen min-w-[300px]">
+          <div className="w-screen h-[100dvh] min-w-[300px]">
             {children}
           </div>
         </div>
