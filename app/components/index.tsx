@@ -653,14 +653,23 @@ const Main: FC<IMainProps> = () => {
   if (!APP_ID || !APP_INFO || !promptConfig) { return <Loading type='app' /> }
 
   return (
-    <div className='bg-gray-100'>
+    <div className='relative isolate bg-gray-100'>
+  {hasSetInputs && (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat"
+      style={{
+        backgroundImage: "url('/51F9AC97-B625-4994-84FE-82E1FFB25074.png')",
+      }}
+    />
+  )}
       <Header
         title={APP_INFO.title}
         isMobile={isMobile}
         onShowSideBar={showSidebar}
         onCreateNewChat={() => handleConversationIdChange('-1')}
       />
-      <div className="flex rounded-t-2xl bg-white overflow-hidden">
+      <div className="relative flex overflow-hidden">
         {/* sidebar */}
         {!isMobile && renderSidebar()}
         {isMobile && isShowSidebar && (
@@ -671,7 +680,7 @@ const Main: FC<IMainProps> = () => {
           </div>
         )}
         {/* main */}
-        <div className="flex-grow flex flex-col h-[calc(100vh_-_3rem)] overflow-x-hidden">
+        <div className="flex-grow flex flex-col mobile:h-[100dvh] tablet:h-[calc(100vh_-_3rem)] overflow-x-hidden">>
           <ConfigSence
             conversationName={conversationName}
             hasSetInputs={hasSetInputs}
@@ -690,16 +699,7 @@ const Main: FC<IMainProps> = () => {
   className="relative grow pc:w-[794px] max-w-full mobile:w-full pb-[180px] mx-auto mb-3.5"
   ref={chatListDomRef}
 >
-  <div
-    aria-hidden="true"
-    className="fixed inset-0 pointer-events-none z-0"
-    style={{
-      backgroundImage: "url('/51F9AC97-B625-4994-84FE-82E1FFB25074.png')",
-      backgroundSize: 'cover',
-      backgroundPosition: 'center',
-      backgroundRepeat: 'no-repeat',
-    }}
-  />
+  
   <div className="relative z-10">
     <Chat
       chatList={chatList}
