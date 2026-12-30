@@ -81,7 +81,13 @@ useEffect(() => {
   const { notify } = Toast
   const renderHeader = () => {
   return (
-    <div className="absolute top-0 left-0 right-0 flex items-center justify-between mobile:h-12 tablet:h-16 px-8 bg-transparent border-0">
+    <div
+      className="absolute top-0 left-0 right-0 flex items-center px-8 bg-transparent border-0"
+      style={{
+        paddingTop: 'env(safe-area-inset-top, 0px)',
+        height: 'calc(3rem + env(safe-area-inset-top, 0px))',
+      }}
+    >
       <div className="text-gray-900">{conversationName}</div>
     </div>
   )
