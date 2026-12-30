@@ -58,7 +58,7 @@ const Chat: FC<IChatProps> = ({
 
   const [query, setQuery] = React.useState('')
   const [inputBottom, setInputBottom] = React.useState(0)
-  const [debugInfo, setDebugInfo] = React.useState('')
+  
 
 useEffect(() => {
   const viewport = window.visualViewport
@@ -181,22 +181,7 @@ useEffect(() => {
   return (
     <div className={cn(!feedbackDisabled && 'px-3.5', 'h-full')}>
 
-      {/* 临时键盘检测区域 */}
-      <div
-        style={{
-          position: 'fixed',
-          top: '500px',
-          left: '10px',
-          zIndex: 999999,
-          background: 'yellow',
-          color: 'black',
-          padding: '8px',
-          fontSize: '12px',
-        }}
-      >
-        {debugInfo}
-      </div>
-
+      
                  {/* Chat List */}
       <div className="h-full min-h-0 overflow-y-auto overscroll-contain space-y-[30px] pb-[180px]">
         {chatList.map((item) => {
@@ -231,8 +216,10 @@ useEffect(() => {
           style={{
   position: 'fixed',
   zIndex: 100000,
-  bottom: `${inputBottom}px`,
-  transform: 'translate3d(0, 0, 0)',
+  bottom: inputBottom
+  ? `${inputBottom}px`
+  : 'env(safe-area-inset-bottom, 0px)',
+  transform: 'translate3d(-50%, 0, 0)',
   willChange: 'transform',
 }}
         >
