@@ -176,6 +176,7 @@ const Answer: FC<IAnswerProps> = ({
         </div>
         <div className={`${s.answerWrap} max-w-[calc(100%-3rem)]`}>
           <div className={`${s.answer} relative text-sm text-gray-900`}>
+            <MessageTranslation content={isAgentMode ? '' : content} isResponding={isResponding}>
             <div className="ml-2 py-3 px-4 bg-gray-100 rounded-tr-2xl rounded-b-2xl">
               {(isResponding && (isAgentMode ? (!content && (agent_thoughts || []).filter(item => !!item.thought || !!item.tool).length === 0) : !content))
                 ? (
@@ -200,9 +201,8 @@ const Answer: FC<IAnswerProps> = ({
                 </div>
               )}
             </div>
-            {!isAgentMode && (
-  <MessageTranslation content={content} isResponding={isResponding} />
-)}<div className="absolute top-[-14px] right-[-14px] flex flex-row justify-end gap-1">
+            </MessageTranslation>
+            <div className="absolute top-[-14px] right-[-14px] flex flex-row justify-end gap-1">
               {!feedbackDisabled && !item.feedbackDisabled && renderItemOperation()}
               {!feedbackDisabled && renderFeedbackRating(feedback?.rating)}
             </div>
