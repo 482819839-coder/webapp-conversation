@@ -27,7 +27,22 @@ const LocaleLayout = async ({
         <meta name="theme-color" content="#ffffff" />
       </head>
       <body className="h-full">
-        <div className="overflow-x-auto">
+  <div
+    aria-hidden="true"
+    style={{
+      position: 'fixed',
+      inset: 0,
+      width: '100%',
+      height: '100lvh',
+      backgroundImage: "url('/51F9AC97-B625-4994-84FE-82E1FFB25074.png')",
+      backgroundSize: 'cover',
+      backgroundPosition: 'center top',
+      backgroundRepeat: 'no-repeat',
+      pointerEvents: 'none',
+      zIndex: 0,
+    }}
+  />
+  <div className="relative z-10 overflow-x-auto">
           <div className="w-screen h-[100dvh] min-w-[300px]">
             {children}
           </div>
