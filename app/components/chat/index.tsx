@@ -225,15 +225,18 @@ useEffect(() => {
       </div>
       {!isHideSendInput && (
         <div
-          className="w-full shrink-0 px-3.5"
-          style={{ marginBottom: inputBottom ? inputBottom + 'px' : 'env(safe-area-inset-bottom, 0px)' }}
+          className="w-full shrink-0 rounded-t-2xl bg-white px-3.5 pt-1"
+          style={{
+            marginBottom: inputBottom ? inputBottom + 'px' : 0,
+            paddingBottom: inputBottom ? 0 : 'env(safe-area-inset-bottom, 0px)',
+          }}
         >
           <div
             className="relative p-[5.5px] max-h-[150px] rounded-2xl overflow-y-auto"
             style={{
               backgroundColor: '#FFFFFF',
-              border: '2px solid #333333',
-              boxShadow: '0 4px 18px rgba(0,0,0,0.2)',
+              border: '1px solid #FFFFFF',
+              boxShadow: 'none',
               minHeight: '56px',
             }}
           >
@@ -308,6 +311,10 @@ useEffect(() => {
 }
 
 export default React.memo(Chat)
+
+
+
+
 
 
 
