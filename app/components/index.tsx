@@ -637,7 +637,7 @@ const Main: FC<IMainProps> = () => {
         onCurrentIdChange={handleConversationIdChange}
         currentId={currConversationId}
         copyRight={APP_INFO.copyright || APP_INFO.title}
-        onClose={isMobile ? hideSidebar : undefined}
+        onClose={isShowSidebar ? hideSidebar : undefined}
       />
     )
   }
@@ -652,15 +652,13 @@ const Main: FC<IMainProps> = () => {
       {hasSetInputs && (
         <Header
           title={APP_INFO.title}
-          isMobile={isMobile}
           onShowSideBar={showSidebar}
-          onCreateNewChat={() => handleConversationIdChange('-1')}
         />
       )}
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
         {/* sidebar */}
         {!isMobile && renderSidebar()}
-        {isMobile && isShowSidebar && (
+        {isShowSidebar && (
           <div className='fixed inset-0 z-[80] bg-[#ededed]'>
             {renderSidebar()}
           </div>
