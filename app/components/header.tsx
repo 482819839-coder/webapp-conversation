@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import { EllipsisHorizontalIcon, HeartIcon } from '@heroicons/react/24/outline'
 import { HeartIcon as FilledHeartIcon } from '@heroicons/react/24/solid'
+import { emptyMemory, readMemory, saveMemory } from '@/utils/chat-memory'
 
 export interface IHeaderProps {
   title: string
@@ -15,8 +16,10 @@ const relationships = ['未設定', '朋友', '親密朋友', '戀人'] as const
 type Relationship = typeof relationships[number]
 
 const Header: React.FC<IHeaderProps> = ({ isMobile, onShowSideBar, onCreateNewChat }) => {
-  const [panel, setPanel] = useState<'relationship' | 'more' | null>(null)
+  const [panel, setPanel] = useState<'relationship' | 'more' | 'memory' | null>(null)
   const [relationship, setRelationship] = useState<Relationship>('未設定')
+  const [memory, setMemory] = useState(emptyMemory)
+  const [memoryError, setMemoryError] = useState(false)
 
   useEffect(() => {
     try {
@@ -81,7 +84,7 @@ const Header: React.FC<IHeaderProps> = ({ isMobile, onShowSideBar, onCreateNewCh
             <EllipsisHorizontalIcon className="h-6 w-6" />
           </button>
         </div>
-        {panel && (
+        {panel && panel !== 'memory' && (
           <div className="absolute right-4 top-full mt-1 min-w-[160px] rounded-xl bg-white p-2 text-sm text-gray-900 shadow-lg">
             {panel === 'relationship' ? (
               <>
@@ -112,11 +115,40 @@ const Header: React.FC<IHeaderProps> = ({ isMobile, onShowSideBar, onCreateNewCh
                 <button type="button" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-gray-100" onClick={() => setPanel('relationship')}>
                   關係設定
                 </button>
+                <button type="button" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-gray-100" onClick={() => { setMemory(readMemory()); setMemoryError(false); setPanel('memory') }}>
+                  對話記憶
+                </button>
                 <button type="button" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-gray-100" onClick={() => setPanel(null)}>
                   關閉
                 </button>
               </>
             )}
+          </div>
+        )}
+        {panel === 'memory' && (
+          <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/30 p-4" role="dialog" aria-modal="true" aria-label="對話記憶">
+            <div className="max-h-[80dvh] w-full max-w-sm overflow-y-auto rounded-2xl bg-white p-4 text-sm text-gray-900 shadow-lg">
+              <h2 className="text-lg font-semibold">對話記憶</h2>
+              <p className="mt-2 text-gray-600">記憶保存在此裝置，開啟時會在新對話傳給 Dify 作為參考。清空不會刪除 Dify 已有的聊天紀錄。</p>
+              <label className="mt-3 flex items-center gap-2">
+                <input type="checkbox" checked={memory.enabled} onChange={e => setMemory({ ...memory, enabled: e.target.checked })} />
+                啟用跨對話記憶
+              </label>
+              <label className="mt-3 block font-medium" htmlFor="memory-notes">固定記憶</label>
+              <textarea id="memory-notes" className="mt-1 min-h-20 w-full rounded-lg border border-gray-300 p-2" maxLength={2000} value={memory.notes} placeholder="例如名字、喜好或希望芊芊記住的事" onChange={e => setMemory({ ...memory, notes: e.target.value })} />
+              <p className="mt-3 font-medium">最近記錄（最多 12 輪）</p>
+              <div className="mt-1 max-h-32 overflow-y-auto text-gray-600">
+                {memory.turns.length ? memory.turns.map((turn, index) => (
+                  <p key={index} className="mb-2 break-words">你：{turn.user}<br />芊芊：{turn.assistant}</p>
+                )) : <p>尚無記錄</p>}
+              </div>
+              <div className="mt-4 flex flex-wrap justify-end gap-2">
+                <button type="button" className="rounded-lg px-2 py-2 text-rose-600" onClick={() => setMemory({ ...memory, notes: '', turns: [] })}>清空記憶</button>
+                <button type="button" className="rounded-lg px-2 py-2" onClick={() => setPanel(null)}>取消</button>
+                <button type="button" className="rounded-lg bg-gray-900 px-3 py-2 text-white" onClick={() => { if (saveMemory(memory)) setPanel(null); else setMemoryError(true) }}>儲存</button>
+              </div>
+              {memoryError && <p role="alert" className="mt-2 text-rose-600">無法儲存到此裝置。</p>}
+            </div>
           </div>
         )}
       </header>

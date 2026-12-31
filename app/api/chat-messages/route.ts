@@ -1,5 +1,6 @@
 import type { NextRequest } from 'next/server'
 import { client, getInfo } from '@/app/api/utils/common'
+import { withMemory } from '@/utils/chat-memory'
 
 export async function POST(request: NextRequest) {
   const body = await request.json()
@@ -11,6 +12,8 @@ export async function POST(request: NextRequest) {
     response_mode: responseMode,
   } = body
   const { user } = getInfo(request)
-  const res = await client.createChatMessage(inputs, query, user, responseMode, conversationId, files)
+  const memory = typeof body.memory === 'string' ? body.memory.slice(0, 20000) : ''
+  const prompt = !conversationId && memory && typeof query === 'string' ? withMemory(query, memory) : query
+  const res = await client.createChatMessage(inputs, prompt, user, responseMode, conversationId, files)
   return new Response(res.data as any)
 }
