@@ -3,9 +3,12 @@ import type { Viewport } from 'next'
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
   viewportFit: 'cover',
 }
 import { getLocaleOnServer } from '@/i18n/server'
+import MobileZoomControl from '@/app/components/mobile-zoom-control'
 
 import './styles/globals.css'
 import './styles/markdown.scss'
@@ -27,6 +30,7 @@ const LocaleLayout = async ({
         <meta name="theme-color" content="#ffffff" />
       </head>
       <body className="h-full overflow-hidden overscroll-none">
+  <MobileZoomControl />
   <div
     aria-hidden="true"
     style={{

@@ -140,3 +140,10 @@ body {
   min-height: 100dvh;
   background: transparent;
 }
+
+@media (pointer: coarse) {
+  html,
+  body {
+    touch-action: pan-x pan-y;
+  }
+}
