@@ -83,7 +83,14 @@ function Scene({ arrival }: { arrival: boolean }) {
   )
 }
 
-function Envelope() {
+function Envelope({ photo }: { photo: boolean }) {
+  if (photo) {
+    return (
+      <span className={`${styles.envelopeArt} ${styles.photoEnvelope}`} aria-hidden="true">
+        <img src="/letter-envelope-photo.png" alt="" draggable={false} />
+      </span>
+    )
+  }
   return (
     <span className={styles.envelopeArt} aria-hidden="true">
       <span className={styles.envelopeBack} />
@@ -144,12 +151,12 @@ function LetterExperience({ onEnter, leaving }: { onEnter: () => void, leaving: 
           <div className={`${styles.arrivalArea} ${stage === 'opening' ? styles.opening : ''}`}>
             <button
               type="button"
-              className={styles.envelopeButton}
+              className={`${styles.envelopeButton} ${styles.photoButton}`}
               aria-label="封筒を開く"
               disabled={stage === 'opening'}
               onClick={() => setStage('opening')}
             >
-              <Envelope />
+              <Envelope photo={stage === 'sealed'} />
             </button>
             <p className={styles.hint}>あなたに渡したい手紙があります。</p>
           </div>
