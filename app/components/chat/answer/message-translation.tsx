@@ -76,7 +76,7 @@ export default function MessageTranslation({ content, isResponding, children }: 
     }
     catch {
       if (!controller.signal.aborted)
-        setError('翻譯失敗，請長按重試。')
+        setError('翻訳できませんでした。長押ししてもう一度お試しください。')
     }
     finally {
       if (!controller.signal.aborted)
@@ -214,7 +214,7 @@ export default function MessageTranslation({ content, isResponding, children }: 
       >
         {children}
       </div>
-      {loading && <p className="ml-2 mt-1 text-sm">翻譯中…</p>}
+      {loading && <p className="ml-2 mt-1 text-sm">翻訳中…</p>}
       {error && <p role="alert" className="ml-2 mt-1 bg-white text-sm">{error}</p>}
       {show && <div className="ml-2 mt-2 whitespace-pre-wrap break-words rounded-xl bg-gray-100 px-4 py-3 text-sm">{translation}</div>}
       {menu && createPortal(
@@ -229,19 +229,19 @@ export default function MessageTranslation({ content, isResponding, children }: 
         >
           <div
             role="dialog"
-            aria-label="訊息選單"
+            aria-label="メッセージメニュー"
             style={{ position: 'absolute', left: menu.x, top: menu.y, width: 196 }}
             className="rounded-xl bg-white p-1 text-sm text-gray-900 shadow-lg"
             onClick={e => e.stopPropagation()}
           >
             <button type="button" className="block w-full rounded-lg px-3 py-3 text-left hover:bg-gray-100" onClick={chooseTranslate}>
-              {show ? '收起中文' : '翻譯成中文'}
+              {show ? '中国語訳を閉じる' : '中国語に翻訳'}
             </button>
             <button type="button" className="block w-full rounded-lg px-3 py-3 text-left hover:bg-gray-100" onClick={changeAuto}>
-              {auto ? '關閉之後自動翻譯' : '之後自動翻譯'}
+              {auto ? '自動翻訳をオフにする' : '今後は自動翻訳する'}
             </button>
             <button type="button" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-gray-100" onClick={() => setMenu(null)}>
-              取消
+              キャンセル
             </button>
           </div>
         </div>,

@@ -24,7 +24,7 @@ const Header: React.FC<IHeaderProps> = ({ onShowSideBar }) => {
 
   return (
     <>
-      {showMore && <button type="button" aria-label="關閉選單" className="fixed inset-0 z-[59] bg-transparent" onClick={() => setShowMore(false)} />}
+      {showMore && <button type="button" aria-label="メニューを閉じる" className="fixed inset-0 z-[59] bg-transparent" onClick={() => setShowMore(false)} />}
       <header
         className="absolute inset-x-0 top-0 z-[60] flex items-center justify-between px-4"
         style={{ paddingTop: 'env(safe-area-inset-top, 0px)', height: 'calc(3.5rem + env(safe-area-inset-top, 0px))' }}
@@ -44,7 +44,7 @@ const Header: React.FC<IHeaderProps> = ({ onShowSideBar }) => {
           </span>
           <button
             type="button"
-            aria-label="更多"
+            aria-label="その他"
             aria-expanded={showMore}
             onClick={() => setShowMore(!showMore)}
             className="flex h-9 w-9 items-center justify-center rounded-full bg-white/80 text-gray-800"
@@ -55,10 +55,10 @@ const Header: React.FC<IHeaderProps> = ({ onShowSideBar }) => {
         {showMore && (
           <div className="absolute right-4 top-full mt-1 min-w-[140px] rounded-xl bg-white p-2 text-sm text-gray-900 shadow-lg">
             <button type="button" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-gray-100" onClick={() => { setShowMore(false); onShowSideBar?.() }}>
-              聊天紀錄
+              チャット履歴
             </button>
             <button type="button" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-gray-100" onClick={() => setShowMore(false)}>
-              關閉
+              閉じる
             </button>
           </div>
         )}
