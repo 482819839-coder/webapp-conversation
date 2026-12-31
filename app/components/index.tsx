@@ -1,6 +1,6 @@
 'use client'
 import type { FC } from 'react'
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import produce, { setAutoFreeze } from 'immer'
 import { useBoolean, useGetState } from 'ahooks'
@@ -172,18 +172,6 @@ const Main: FC<IMainProps> = () => {
   * chat info. chat is under conversation.
   */
   const [chatList, setChatList, getChatList] = useGetState<ChatItem[]>([])
-  const chatListDomRef = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    // scroll to bottom with page-level scrolling
-    if (chatListDomRef.current) {
-      setTimeout(() => {
-        chatListDomRef.current?.scrollIntoView({
-          behavior: 'auto',
-          block: 'end',
-        })
-      }, 50)
-    }
-  }, [chatList, currConversationId])
   // user can not edit inputs if user had send message
   const canEditInputs = !chatList.some(item => item.isAnswer === false) && isNewConversation
   const createNewChat = () => {
@@ -653,7 +641,7 @@ const Main: FC<IMainProps> = () => {
   if (!APP_ID || !APP_INFO || !promptConfig) { return <Loading type='app' /> }
 
   return (
-    <div className='relative isolate min-h-[100dvh] bg-transparent'>
+    <div className={hasSetInputs ? 'relative isolate flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-transparent' : 'relative isolate min-h-[100dvh] bg-transparent'}>
   
       {hasSetInputs && (
         <Header
@@ -663,7 +651,7 @@ const Main: FC<IMainProps> = () => {
           onCreateNewChat={() => handleConversationIdChange('-1')}
         />
       )}
-      <div className="relative flex overflow-hidden">
+      <div className="relative flex min-h-0 flex-1 overflow-hidden">
         {/* sidebar */}
         {!isMobile && renderSidebar()}
         {isMobile && isShowSidebar && (
@@ -674,7 +662,7 @@ const Main: FC<IMainProps> = () => {
           </div>
         )}
         {/* main */}
-        <div className="flex-grow flex flex-col mobile:h-[100dvh] tablet:h-[calc(100vh_-_3rem)] overflow-x-hidden">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
           <ConfigSence
             conversationName={conversationName}
             hasSetInputs={hasSetInputs}
@@ -689,23 +677,18 @@ const Main: FC<IMainProps> = () => {
 
    {
   hasSetInputs && (
-    <div
-  className="relative grow pc:w-[794px] max-w-full mobile:w-full pb-[180px] mx-auto mb-3.5"
-  ref={chatListDomRef}
->
-  
-  <div className="relative z-10">
-    <Chat
-      chatList={chatList}
-      onSend={handleSend}
-      onFeedback={handleFeedback}
-      isResponding={isResponding}
-      checkCanSend={checkCanSend}
-      visionConfig={visionConfig}
-      fileConfig={fileConfig}
-    />
-  </div>
-          </div>
+    <div className="relative mx-auto flex min-h-0 w-full max-w-[794px] flex-1 flex-col">
+      <Chat
+        key={currConversationId}
+        chatList={chatList}
+        onSend={handleSend}
+        onFeedback={handleFeedback}
+        isResponding={isResponding}
+        checkCanSend={checkCanSend}
+        visionConfig={visionConfig}
+        fileConfig={fileConfig}
+      />
+    </div>
         )
       }
     </div>
@@ -715,4 +698,6 @@ const Main: FC<IMainProps> = () => {
 }
 
 export default React.memo(Main)
+
+
 
