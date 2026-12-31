@@ -55,6 +55,8 @@ const Chat: FC<IChatProps> = ({
   const { t } = useTranslation()
   const { notify } = Toast
   const isUseInputMethod = useRef(false)
+  const listRef = useRef<HTMLDivElement>(null)
+  const nearBottom = useRef(true)
 
   const [query, setQuery] = React.useState('')
   const [inputBottom, setInputBottom] = React.useState(0)
@@ -86,6 +88,12 @@ useEffect(() => {
     window.removeEventListener('resize', updateKeyboard)
   }
 }, [])
+  useEffect(() => {
+    const list = listRef.current
+    if (list && nearBottom.current)
+      list.scrollTop = list.scrollHeight
+  }, [chatList, inputBottom])
+
   const queryRef = useRef('')
 
   const handleContentChange = (e: any) => {
@@ -179,11 +187,16 @@ useEffect(() => {
     
   
   return (
-    <div className={cn(!feedbackDisabled && 'px-3.5', 'h-full')}>
-
-      
-                 {/* Chat List */}
-      <div className="h-full min-h-0 overflow-y-auto overscroll-contain space-y-[30px] pb-[180px]">
+    <div className="flex h-full min-h-0 flex-col">
+      {/* Chat List */}
+      <div
+        ref={listRef}
+        className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain space-y-[30px] pb-4', !feedbackDisabled && 'px-3.5')}
+        onScroll={(e) => {
+          const list = e.currentTarget
+          nearBottom.current = list.scrollHeight - list.scrollTop - list.clientHeight < 80
+        }}
+      >
         {chatList.map((item) => {
           if (item.isAnswer) {
             const isLast = item.id === chatList[chatList.length - 1].id
@@ -212,16 +225,8 @@ useEffect(() => {
       </div>
       {!isHideSendInput && (
         <div
-          className="fixed left-1/2 -translate-x-1/2 pc:ml-[122px] tablet:ml-[96px] mobile:ml-0 pc:w-[794px] tablet:w-[794px] max-w-full mobile:w-full px-3.5"
-          style={{
-  position: 'fixed',
-  zIndex: 100000,
-  bottom: inputBottom
-  ? `${inputBottom}px`
-  : 'env(safe-area-inset-bottom, 0px)',
-  transform: 'translate3d(-50%, 0, 0)',
-  willChange: 'transform',
-}}
+          className="w-full shrink-0 px-3.5"
+          style={{ marginBottom: inputBottom ? inputBottom + 'px' : 'env(safe-area-inset-bottom, 0px)' }}
         >
           <div
             className="relative p-[5.5px] max-h-[150px] rounded-2xl overflow-y-auto"
@@ -303,5 +308,7 @@ useEffect(() => {
 }
 
 export default React.memo(Chat)
+
+
 
 
