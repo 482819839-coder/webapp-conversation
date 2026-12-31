@@ -1,7 +1,17 @@
+export type MemoryLayer = 'user' | 'experience' | 'relationship'
+
+export interface MemoryFact {
+  layer: MemoryLayer
+  content: string
+  evidence: string
+  updated_at?: number
+}
+
 export interface ChatMemory {
   enabled: boolean
   notes: string
   turns: { user: string, assistant: string }[]
+  facts?: MemoryFact[]
 }
 
 const oldStorageKey = 'qianqian-chat-memory-v1'
@@ -82,7 +92,7 @@ export async function rememberTurn(user: string, assistant: string) {
 }
 
 export function withMemory(query: string, memory: string): string {
-  return `${memoryStart}\n以下是之前对话的参考记忆，仅在相关时使用，继续回答本次用户消息。\n${memory}\n${memoryEnd}\n${query}`
+  return `${memoryStart}\n以下是之前对话的参考记忆，仅在相关时使用。结合共同经历和关系事件回应，优先参考较新的明确事实，不要编造感情或经历。继续回答本次用户消息。\n${memory}\n${memoryEnd}\n${query}`
 }
 
 export function displayQuery(query: string): string {

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react'
 import { EllipsisHorizontalIcon, HeartIcon } from '@heroicons/react/24/outline'
 import { HeartIcon as FilledHeartIcon } from '@heroicons/react/24/solid'
 import { emptyMemory, readMemory, saveMemory } from '@/utils/chat-memory'
+import type { MemoryLayer } from '@/utils/chat-memory'
 
 export interface IHeaderProps {
   title: string
@@ -14,6 +15,11 @@ export interface IHeaderProps {
 
 const relationships = ['未設定', '朋友', '親密朋友', '戀人'] as const
 type Relationship = typeof relationships[number]
+const memoryLayers: { key: MemoryLayer, label: string }[] = [
+  { key: 'user', label: '用戶記憶' },
+  { key: 'experience', label: '共同經歷' },
+  { key: 'relationship', label: '關係記憶' },
+]
 
 const Header: React.FC<IHeaderProps> = ({ isMobile, onShowSideBar, onCreateNewChat }) => {
   const [panel, setPanel] = useState<'relationship' | 'more' | 'memory' | null>(null)
@@ -157,7 +163,7 @@ const Header: React.FC<IHeaderProps> = ({ isMobile, onShowSideBar, onCreateNewCh
           <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/30 p-4" role="dialog" aria-modal="true" aria-label="對話記憶">
             <div className="max-h-[80dvh] w-full max-w-sm overflow-y-auto rounded-2xl bg-white p-4 text-sm text-gray-900 shadow-lg">
               <h2 className="text-lg font-semibold">對話記憶</h2>
-              <p className="mt-2 text-gray-600">記憶保存在 Cloudflare D1，依目前瀏覽器的會話區分。開啟時會在新對話傳給 Dify 作為參考。清空不會刪除 Dify 已有的聊天紀錄。</p>
+              <p className="mt-2 text-gray-600">記憶保存在 Cloudflare D1，依目前瀏覽器的會話區分。每累積 4 輪會嘗試呼叫 Dify 整理三層記憶，會消耗模型額度。清空不會刪除 Dify 已有的聊天紀錄。</p>
               {memoryLoading && <p className="mt-2">載入中…</p>}
               {memoryLoaded && <>
               <label className="mt-3 flex items-center gap-2">
@@ -166,6 +172,17 @@ const Header: React.FC<IHeaderProps> = ({ isMobile, onShowSideBar, onCreateNewCh
               </label>
               <label className="mt-3 block font-medium" htmlFor="memory-notes">固定記憶</label>
               <textarea id="memory-notes" className="mt-1 min-h-20 w-full rounded-lg border border-gray-300 p-2" maxLength={2000} value={memory.notes} placeholder="例如名字、喜好或希望芊芊記住的事" onChange={e => setMemory({ ...memory, notes: e.target.value })} />
+              {memoryLayers.map(layer => {
+                const facts = (memory.facts || []).filter(fact => fact.layer === layer.key)
+                return (
+                  <section key={layer.key} className="mt-3 rounded-lg border border-gray-200 p-2">
+                    <h3 className="font-medium">{layer.label}</h3>
+                    {facts.length ? facts.map((fact, index) => (
+                      <p key={index} className="mt-1 break-words text-gray-600">{fact.content}<span className="block text-xs">原文：{fact.evidence}</span></p>
+                    )) : <p className="mt-1 text-gray-500">尚無記憶</p>}
+                  </section>
+                )
+              })}
               <p className="mt-3 font-medium">最近記錄（最多 12 輪）</p>
               <div className="mt-1 max-h-32 overflow-y-auto text-gray-600">
                 {memory.turns.length ? memory.turns.map((turn, index) => (
@@ -173,7 +190,7 @@ const Header: React.FC<IHeaderProps> = ({ isMobile, onShowSideBar, onCreateNewCh
                 )) : <p>尚無記錄</p>}
               </div>
               <div className="mt-4 flex flex-wrap justify-end gap-2">
-                <button type="button" className="rounded-lg px-2 py-2 text-rose-600" onClick={() => { setMemory({ ...memory, notes: '', turns: [] }); setClearTurns(true) }}>清空記憶</button>
+                <button type="button" className="rounded-lg px-2 py-2 text-rose-600" onClick={() => { setMemory({ ...memory, notes: '', turns: [], facts: [] }); setClearTurns(true) }}>清空記憶</button>
                 <button type="button" className="rounded-lg px-2 py-2" onClick={() => setPanel(null)}>取消</button>
                 <button type="button" disabled={memoryLoading} className="rounded-lg bg-gray-900 px-3 py-2 text-white" onClick={() => { void persistMemory() }}>儲存</button>
               </div>

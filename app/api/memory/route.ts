@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { v4 as uuid } from 'uuid'
 import { getInfo, setSession } from '@/app/api/utils/common'
 import { addMemoryTurn, getMemory, memoryDb } from '@/app/api/utils/memory-db'
+import { scheduleMemoryExtraction } from '@/app/api/utils/structured-memory'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,8 +32,11 @@ export async function PUT(request: NextRequest) {
     const db = await memoryDb()
     const statements = [db.prepare('INSERT INTO memory_settings (owner, enabled, notes) VALUES (?, ?, ?) ON CONFLICT(owner) DO UPDATE SET enabled = excluded.enabled, notes = excluded.notes')
       .bind(user, body.enabled ? 1 : 0, body.notes.slice(0, 2000))]
-    if (body.clearTurns === true)
+    if (body.clearTurns === true) {
       statements.push(db.prepare('DELETE FROM memory_turns WHERE owner = ?').bind(user))
+      statements.push(db.prepare('DELETE FROM memory_facts WHERE owner = ?').bind(user))
+      statements.push(db.prepare('DELETE FROM memory_extraction WHERE owner = ?').bind(user))
+    }
     await db.batch(statements)
     return respond(await getMemory(db, user), sessionId)
   }
@@ -56,6 +60,7 @@ export async function POST(request: NextRequest) {
     }
     else if (typeof body?.user === 'string' && typeof body?.assistant === 'string' && body.user.trim() && body.assistant.trim()) {
       await addMemoryTurn(db, user, uuid(), body.user, body.assistant)
+      await scheduleMemoryExtraction(db, user)
     }
     else {
       return NextResponse.json({ error: 'Invalid memory' }, { status: 400 })
