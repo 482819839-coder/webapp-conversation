@@ -237,7 +237,7 @@ useEffect(() => {
               backgroundColor: '#FFFFFF',
               border: '1px solid #FFFFFF',
               boxShadow: 'none',
-              minHeight: '34px',
+              minHeight: '26px',
             }}
           >
             {visionConfig?.enabled && (
@@ -274,7 +274,7 @@ useEffect(() => {
 
             <Textarea
               className={`
-                block w-full px-2 pr-[90px] py-[4px] leading-5 max-h-none text-base text-gray-800 placeholder:text-gray-400 outline-none appearance-none resize-none bg-transparent
+                block w-full px-2 pr-[76px] py-0 leading-5 max-h-none text-base text-gray-800 placeholder:text-gray-400 outline-none appearance-none resize-none bg-transparent
                 ${visionConfig?.enabled && 'pl-12'}
               `}
               value={query}
@@ -284,7 +284,7 @@ useEffect(() => {
               autoSize
             />
 
-            <div className="absolute bottom-1 right-3 flex items-center h-6">
+            <div className="absolute bottom-[2px] right-2 flex items-center h-5">
               <div className={`${s.count} mr-1 h-4 leading-4 text-xs bg-gray-50 text-gray-500 px-1 rounded`}>
                 {query.trim().length}
               </div>
@@ -298,7 +298,7 @@ useEffect(() => {
                 }
               >
                 <div
-                  className={`${s.sendBtn} w-6 h-6 cursor-pointer rounded-md`}
+                  className={`${s.sendBtn} w-5 h-5 cursor-pointer rounded-md`}
                   onClick={handleSend}
                 />
               </Tooltip>
@@ -311,6 +311,22 @@ useEffect(() => {
 }
 
 export default React.memo(Chat)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
