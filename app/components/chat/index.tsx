@@ -225,7 +225,7 @@ useEffect(() => {
       </div>
       {!isHideSendInput && (
         <div
-          className="w-full shrink-0 rounded-t-2xl bg-white px-3.5 pt-1"
+          className="mx-auto w-[60%] shrink-0 rounded-t-2xl bg-white px-1 pt-1"
           style={{
             marginBottom: inputBottom ? inputBottom + 'px' : 0,
             paddingBottom: inputBottom ? 0 : 'env(safe-area-inset-bottom, 0px)',
