@@ -1,7 +1,8 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { EllipsisHorizontalIcon, HeartIcon } from '@heroicons/react/24/outline'
+import { useFirstLetter } from '@/app/components/first-letter'
 
 export interface IHeaderProps {
   title: string
@@ -10,21 +11,28 @@ export interface IHeaderProps {
 
 const Header: React.FC<IHeaderProps> = ({ onShowSideBar }) => {
   const [showMore, setShowMore] = useState(false)
+  const [settings, setSettings] = useState(false)
+  const { mobile, replay } = useFirstLetter()
+
+  const closeMenu = useCallback(() => {
+    setShowMore(false)
+    setSettings(false)
+  }, [])
 
   useEffect(() => {
     if (!showMore)
-      return
+    { return }
     const close = (event: KeyboardEvent) => {
       if (event.key === 'Escape')
-        setShowMore(false)
+      { closeMenu() }
     }
     window.addEventListener('keydown', close)
     return () => window.removeEventListener('keydown', close)
-  }, [showMore])
+  }, [showMore, closeMenu])
 
   return (
     <>
-      {showMore && <button type="button" aria-label="メニューを閉じる" className="fixed inset-0 z-[59] bg-transparent" onClick={() => setShowMore(false)} />}
+      {showMore && <button type="button" aria-label="メニューを閉じる" className="fixed inset-0 z-[59] bg-transparent" onClick={closeMenu} />}
       <header
         className="absolute inset-x-0 top-0 z-[60] flex items-center justify-between px-4"
         style={{ paddingTop: 'env(safe-area-inset-top, 0px)', height: 'calc(3.5rem + env(safe-area-inset-top, 0px))' }}
@@ -45,7 +53,7 @@ const Header: React.FC<IHeaderProps> = ({ onShowSideBar }) => {
             type="button"
             aria-label="その他"
             aria-expanded={showMore}
-            onClick={() => setShowMore(!showMore)}
+            onClick={() => { setShowMore(!showMore); setSettings(false) }}
             className="flex h-9 w-9 items-center justify-center rounded-full bg-white/80 text-gray-800"
           >
             <EllipsisHorizontalIcon className="h-6 w-6" />
@@ -53,12 +61,24 @@ const Header: React.FC<IHeaderProps> = ({ onShowSideBar }) => {
         </div>
         {showMore && (
           <div className="absolute right-4 top-full mt-1 min-w-[140px] rounded-xl bg-white p-2 text-sm text-gray-900 shadow-lg">
-            <button type="button" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-gray-100" onClick={() => { setShowMore(false); onShowSideBar?.() }}>
-              チャット履歴
-            </button>
-            <button type="button" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-gray-100" onClick={() => setShowMore(false)}>
-              閉じる
-            </button>
+            {settings
+              ? <>
+                <button type="button" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-gray-100" onClick={() => { closeMenu(); replay() }}>
+                  二人の最初の手紙を読み返す
+                </button>
+                <button type="button" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-gray-100" onClick={() => setSettings(false)}>
+                  戻る
+                </button>
+              </>
+              : <>
+                <button type="button" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-gray-100" onClick={() => { closeMenu(); onShowSideBar?.() }}>
+                  チャット履歴
+                </button>
+                {mobile && <button type="button" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-gray-100" onClick={() => setSettings(true)}>設定</button>}
+                <button type="button" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-gray-100" onClick={closeMenu}>
+                  閉じる
+                </button>
+              </>}
           </div>
         )}
       </header>

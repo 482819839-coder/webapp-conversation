@@ -3,12 +3,15 @@ import React from 'react'
 
 import type { IMainProps } from '@/app/components'
 import Main from '@/app/components'
+import FirstLetter from '@/app/components/first-letter'
 
 const App: FC<IMainProps> = ({
   params,
 }: any) => {
   return (
-    <Main params={params} />
+    <FirstLetter>
+      <Main params={params} />
+    </FirstLetter>
   )
 }
 
