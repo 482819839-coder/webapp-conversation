@@ -16,7 +16,7 @@ export default function MessageTranslation({ content, isResponding, children }: 
   const [translation, setTranslation] = useState('')
   const [show, setShow] = useState(false)
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(false)
+  const [error, setError] = useState('')
   const [menu, setMenu] = useState<{ x: number, y: number } | null>(null)
   const requestRef = useRef<AbortController | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -56,7 +56,7 @@ export default function MessageTranslation({ content, isResponding, children }: 
     const controller = new AbortController()
     requestRef.current = controller
     setLoading(true)
-    setError(false)
+    setError('')
     try {
       const response = await fetch('/api/translate', {
         method: 'POST',
@@ -64,6 +64,11 @@ export default function MessageTranslation({ content, isResponding, children }: 
         body: JSON.stringify({ text: content }),
         signal: controller.signal,
       })
+      if (response.status === 503) {
+        if (!controller.signal.aborted)
+          setError('翻譯服務尚未設定，請聯絡管理員。')
+        return
+      }
       if (!response.ok)
         throw new Error('Translation failed')
       const data = await response.json() as { translation?: string }
@@ -76,7 +81,7 @@ export default function MessageTranslation({ content, isResponding, children }: 
     }
     catch {
       if (!controller.signal.aborted)
-        setError(true)
+        setError('翻譯失敗，請長按重試。')
     }
     finally {
       if (!controller.signal.aborted)
@@ -88,7 +93,7 @@ export default function MessageTranslation({ content, isResponding, children }: 
     setTranslation('')
     setShow(false)
     setLoading(false)
-    setError(false)
+    setError('')
     setMenu(null)
     return () => requestRef.current?.abort()
   }, [content])
@@ -215,7 +220,7 @@ export default function MessageTranslation({ content, isResponding, children }: 
         {children}
       </div>
       {loading && <p className="ml-2 mt-1 text-sm">翻譯中…</p>}
-      {error && <p role="alert" className="ml-2 mt-1 bg-white text-sm">翻譯失敗，請長按重試。</p>}
+      {error && <p role="alert" className="ml-2 mt-1 bg-white text-sm">{error}</p>}
       {show && <div className="ml-2 mt-2 whitespace-pre-wrap break-words rounded-xl bg-gray-100 px-4 py-3 text-sm">{translation}</div>}
       {menu && createPortal(
         <div
