@@ -87,7 +87,7 @@ const Sidebar: FC<ISidebarProps> = ({ currentId, onCurrentIdChange, list, onClos
               aria-current={item.id === currentId ? 'true' : undefined}
               className={`flex w-full items-center gap-3 px-4 py-3 text-left ${item.id === currentId ? 'bg-gray-100' : 'hover:bg-gray-50'}`}
             >
-              <img src="/51F9AC97-B625-4994-84FE-82E1FFB25074.png" alt="" className="h-12 w-12 shrink-0 rounded-md object-cover" style={{ objectPosition: '50% 12%' }} />
+              <img src="/icon-512.png" alt="" className="h-12 w-12 shrink-0 rounded-md object-cover" />
               <span className="min-w-0 flex-1 border-b border-gray-200 pb-3">
                 <span className="flex items-baseline gap-2">
                   <span className="min-w-0 flex-1 truncate text-base font-medium">{item.name || '芊芊'}</span>

@@ -31,10 +31,9 @@ const Header: React.FC<IHeaderProps> = ({ onShowSideBar }) => {
       >
         <div className="flex min-w-0 items-center gap-2">
           <img
-            src="/51F9AC97-B625-4994-84FE-82E1FFB25074.png"
+            src="/icon-512.png"
             alt=""
             className="h-9 w-9 shrink-0 rounded-full object-cover"
-            style={{ objectPosition: '50% 12%' }}
           />
           <span className="text-base font-semibold text-gray-900">チェンチェン</span>
         </div>

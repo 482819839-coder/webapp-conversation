@@ -275,6 +275,7 @@ useEffect(() => {
 
             <div className="flex min-h-[42px] min-w-0 items-center gap-1">
               <Textarea
+                placeholder="チェンチェンにメッセージを送る……"
                 className={`
                   block w-0 min-w-0 flex-1 px-2 py-0 leading-[1.5] max-h-none text-base text-gray-800 placeholder:text-gray-400 outline-none appearance-none resize-none bg-transparent
                   ${visionConfig?.enabled && 'pl-12'}
