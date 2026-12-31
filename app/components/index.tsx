@@ -22,7 +22,7 @@ import AppUnavailable from '@/app/components/app-unavailable'
 import { API_KEY, APP_ID, APP_INFO, isShowPrompt, promptTemplate } from '@/config'
 import type { Annotation as AnnotationType } from '@/types/log'
 import { addFileInfos, sortAgentSorts } from '@/utils/tools'
-import { displayQuery, memoryContext, rememberTurn } from '@/utils/chat-memory'
+import { displayQuery, migrateLocalMemory, rememberTurn } from '@/utils/chat-memory'
 
 export interface IMainProps {
   params: any
@@ -350,6 +350,8 @@ const Main: FC<IMainProps> = () => {
       notify({ type: 'info', message: t('app.errorMessage.waitForResponse') })
       return
     }
+    if (isNewConversation)
+      await migrateLocalMemory()
     const toServerInputs: Record<string, any> = {}
     if (currInputs) {
       Object.keys(currInputs).forEach((key) => {
@@ -367,8 +369,6 @@ const Main: FC<IMainProps> = () => {
       query: message,
       conversation_id: isNewConversation ? null : currConversationId,
     }
-    if (isNewConversation)
-      data.memory = memoryContext()
 
     if (files && files?.length > 0) {
       data.files = files.map((item) => {
@@ -452,7 +452,7 @@ const Main: FC<IMainProps> = () => {
       async onCompleted(hasError?: boolean) {
         if (hasError) { return }
 
-        rememberTurn(message, responseItem.content)
+        void rememberTurn(message, responseItem.content)
 
         if (getConversationIdChangeBecauseOfNew()) {
           const { data: allConversations }: any = await fetchConversations()

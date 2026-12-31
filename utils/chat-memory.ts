@@ -4,57 +4,81 @@ export interface ChatMemory {
   turns: { user: string, assistant: string }[]
 }
 
-const storageKey = 'qianqian-chat-memory-v1'
+const oldStorageKey = 'qianqian-chat-memory-v1'
 const memoryStart = '[QIANQIAN_MEMORY_V1]'
 const memoryEnd = '[/QIANQIAN_MEMORY_V1]'
 
 export const emptyMemory = (): ChatMemory => ({ enabled: true, notes: '', turns: [] })
 
-export function readMemory(): ChatMemory {
-  try {
-    const raw = localStorage.getItem(storageKey)
-    if (!raw)
-      return emptyMemory()
-    const value = JSON.parse(raw) as Partial<ChatMemory>
-    return {
-      enabled: value.enabled !== false,
-      notes: typeof value.notes === 'string' ? value.notes.slice(0, 2000) : '',
-      turns: Array.isArray(value.turns)
-        ? value.turns.filter(turn => typeof turn?.user === 'string' && typeof turn?.assistant === 'string')
-          .slice(-12).map(turn => ({ user: turn.user.slice(0, 600), assistant: turn.assistant.slice(0, 600) }))
-        : [],
-    }
-  }
-  catch { return emptyMemory() }
+async function memoryRequest(method: string, body?: object) {
+  const response = await fetch('/api/memory', {
+    method,
+    cache: 'no-store',
+    headers: body ? { 'Content-Type': 'application/json' } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  })
+  if (!response.ok)
+    throw new Error('Memory database unavailable')
+  return await response.json()
 }
 
-export function saveMemory(memory: ChatMemory): boolean {
+let initializing: Promise<ChatMemory> | undefined
+
+export async function readMemory(): Promise<ChatMemory> {
+  if (!initializing) {
+    initializing = (async () => {
+      const memory = await memoryRequest('GET') as ChatMemory & { exists: boolean }
+      if (!memory.exists) {
+        let old: ChatMemory | undefined
+        try {
+          const raw = localStorage.getItem(oldStorageKey)
+          if (raw)
+            old = JSON.parse(raw) as ChatMemory
+        }
+        catch { /* No readable local copy. */ }
+        if (old && typeof old.notes === 'string' && Array.isArray(old.turns)) {
+          await memoryRequest('POST', { action: 'import', memory: old })
+          const imported = await memoryRequest('GET') as ChatMemory
+          try { localStorage.removeItem(oldStorageKey) }
+          catch { /* Storage unavailable. */ }
+          return imported
+        }
+      }
+      return memory
+    })().finally(() => { initializing = undefined })
+  }
+  return initializing
+}
+
+export async function saveMemory(memory: ChatMemory, clearTurns = false): Promise<boolean> {
   try {
-    localStorage.setItem(storageKey, JSON.stringify(memory))
+    await readMemory()
+    await memoryRequest('PUT', { enabled: memory.enabled, notes: memory.notes, clearTurns })
+    if (clearTurns) {
+      try { localStorage.removeItem(oldStorageKey) }
+      catch { /* Storage unavailable. */ }
+    }
     return true
   }
   catch { return false }
 }
 
-export function rememberTurn(user: string, assistant: string) {
-  const memory = readMemory()
-  if (!memory.enabled || !user.trim() || !assistant.trim())
-    return
-  const turn = { user: user.slice(0, 600), assistant: assistant.slice(0, 600) }
-  const last = memory.turns[memory.turns.length - 1]
-  if (last?.user === turn.user && last.assistant === turn.assistant)
-    return
-  saveMemory({ ...memory, turns: [...memory.turns, turn].slice(-12) })
+export async function migrateLocalMemory() {
+  try {
+    if (localStorage.getItem(oldStorageKey))
+      await readMemory()
+  }
+  catch { /* Preserve the local copy until the database is available. */ }
 }
 
-export function memoryContext(): string {
-  const memory = readMemory()
-  if (!memory.enabled || (!memory.notes.trim() && !memory.turns.length))
-    return ''
-  return JSON.stringify({
-    notes: memory.notes,
-    turns: memory.turns.slice(-8).map(turn => ({ user: turn.user.slice(0, 300), assistant: turn.assistant.slice(0, 300) })),
-  })
+export async function rememberTurn(user: string, assistant: string) {
+  if (!user.trim() || !assistant.trim())
+    return
+  try {
+    await readMemory()
+    await memoryRequest('POST', { user: user.slice(0, 600), assistant: assistant.slice(0, 600) })
+  }
+  catch { /* Chat remains available if the database is unavailable. */ }
 }
 
 export function withMemory(query: string, memory: string): string {
