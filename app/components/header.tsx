@@ -36,7 +36,7 @@ const Header: React.FC<IHeaderProps> = ({ onShowSideBar }) => {
             className="h-9 w-9 shrink-0 rounded-full object-cover"
             style={{ objectPosition: '50% 12%' }}
           />
-          <span className="text-base font-semibold text-gray-900">芊芊</span>
+          <span className="text-base font-semibold text-gray-900">チェンチェン</span>
         </div>
         <div className="flex items-center gap-2">
           <span aria-hidden="true" className="pointer-events-none flex h-9 w-9 items-center justify-center rounded-full bg-white/80 text-rose-500">
