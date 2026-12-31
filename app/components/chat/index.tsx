@@ -226,10 +226,10 @@ useEffect(() => {
       </div>
       {!isHideSendInput && (
         <div
-          className="w-full shrink-0 bg-transparent px-3.5 pt-1"
+          className={`w-full shrink-0 bg-transparent pt-1 sm:px-3.5 ${!inputFocused && !inputBottom ? s.inputFooter : ''}`}
           style={{
             marginBottom: inputBottom ? inputBottom + 'px' : 0,
-            paddingBottom: inputFocused || inputBottom ? '4px' : 'calc(env(safe-area-inset-bottom, 0px) + 8px)',
+            paddingBottom: inputFocused || inputBottom ? '4px' : undefined,
           }}
         >
           <div
@@ -288,7 +288,7 @@ useEffect(() => {
                 onKeyDown={handleKeyDown}
                 autoSize
               />
-              <div className="mr-1 flex h-5 shrink-0 items-center">
+              <div className="mr-3 flex h-5 shrink-0 items-center sm:mr-1">
                 <div className={`${s.count} mr-1 h-4 leading-4 text-xs bg-gray-50 text-gray-500 px-1 rounded`}>
                   {query.trim().length}
                 </div>

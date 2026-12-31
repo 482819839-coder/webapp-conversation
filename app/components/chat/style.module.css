@@ -90,3 +90,12 @@
 .textArea:focus+div .sendBtn {
   background-image: url(./icons/send-active.svg);
 }
+.inputFooter {
+  padding-bottom: max(4px, env(safe-area-inset-bottom, 0px));
+}
+
+@media (display-mode: standalone) {
+  .inputFooter {
+    padding-bottom: 4px;
+  }
+}
