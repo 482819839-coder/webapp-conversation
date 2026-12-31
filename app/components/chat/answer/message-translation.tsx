@@ -64,11 +64,6 @@ export default function MessageTranslation({ content, isResponding, children }: 
         body: JSON.stringify({ text: content }),
         signal: controller.signal,
       })
-      if (response.status === 503) {
-        if (!controller.signal.aborted)
-          setError('翻譯服務尚未設定，請聯絡管理員。')
-        return
-      }
       if (!response.ok)
         throw new Error('Translation failed')
       const data = await response.json() as { translation?: string }
