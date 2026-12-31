@@ -64,9 +64,9 @@ const petals = Array.from({ length: 24 }, (_, i) => ({
   drift: `${(i % 2 ? 1 : -1) * (30 + (i * 13) % 85)}px`,
 }))
 
-function Scene() {
+function Scene({ arrival }: { arrival: boolean }) {
   return (
-    <div className={styles.scene} aria-hidden="true">
+    <div className={`${styles.scene} ${arrival ? styles.arrivalScene : ''}`} aria-hidden="true">
       <div className={styles.petals}>
         {petals.map((p, i) => (
           <i key={i} style={{
@@ -138,7 +138,7 @@ function LetterExperience({ onEnter, leaving }: { onEnter: () => void, leaving: 
 
   return (
     <section ref={dialog} tabIndex={-1} className={`${styles.experience} ${leaving ? styles.leaving : ''}`} role="dialog" aria-modal="true" aria-label="初めての出会いの手紙">
-      <Scene />
+      <Scene arrival={stage !== 'reading'} />
       {stage !== 'reading'
         ? (
           <div className={`${styles.arrivalArea} ${stage === 'opening' ? styles.opening : ''}`}>

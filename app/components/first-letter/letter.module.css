@@ -18,7 +18,7 @@
     position: fixed;
     inset: 0;
     z-index: 200;
-    background: #ead2dc url("/letter-cherry-scene.svg") center / cover no-repeat;
+    background: #ead2dc url("/letter-cherry-chat-background.jpg") center top / cover no-repeat;
   }
 }
 
@@ -28,6 +28,11 @@
   z-index: -1;
   overflow: hidden;
   background: #ead2dc url("/letter-cherry-scene.svg") center center / cover no-repeat;
+}
+
+.arrivalScene {
+  background-image: url("/letter-cherry-chat-background.jpg");
+  background-position: center top;
 }
 
 .leaving {
