@@ -49,7 +49,7 @@ const Header: React.FC<IHeaderProps> = ({ isMobile, onShowSideBar, onCreateNewCh
     <>
       {panel && <button type="button" aria-label="關閉選單" className="fixed inset-0 z-[59] bg-transparent" onClick={() => setPanel(null)} />}
       <header
-        className="fixed inset-x-0 top-0 z-[60] flex items-center justify-between px-4"
+        className="absolute inset-x-0 top-0 z-[60] flex items-center justify-between px-4"
         style={{ paddingTop: 'env(safe-area-inset-top, 0px)', height: 'calc(3.5rem + env(safe-area-inset-top, 0px))' }}
       >
         <div className="flex min-w-0 items-center gap-2">
@@ -125,3 +125,4 @@ const Header: React.FC<IHeaderProps> = ({ isMobile, onShowSideBar, onCreateNewCh
 }
 
 export default React.memo(Header)
+
