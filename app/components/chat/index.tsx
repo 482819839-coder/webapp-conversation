@@ -238,7 +238,7 @@ useEffect(() => {
               backgroundColor: '#FFFFFF',
               border: '1px solid #FFFFFF',
               boxShadow: 'none',
-              minHeight: '36px',
+              minHeight: '44px',
             }}
           >
             {visionConfig?.enabled && (
@@ -273,7 +273,7 @@ useEffect(() => {
               </div>
             )}
 
-            <div className="flex min-h-[30px] min-w-0 items-center gap-1">
+            <div className="flex min-h-[38px] min-w-0 items-center gap-1">
               <Textarea
                 className={`
                   block w-0 min-w-0 flex-1 px-2 py-0 leading-[1.5] max-h-none text-base text-gray-800 placeholder:text-gray-400 outline-none appearance-none resize-none bg-transparent
