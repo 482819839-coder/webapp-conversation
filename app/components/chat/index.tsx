@@ -225,19 +225,19 @@ useEffect(() => {
       </div>
       {!isHideSendInput && (
         <div
-          className="mx-auto w-[60%] shrink-0 rounded-t-2xl bg-white px-1 pt-1"
+          className="w-full shrink-0 rounded-t-2xl bg-white px-3.5 pt-1"
           style={{
             marginBottom: inputBottom ? inputBottom + 'px' : 0,
             paddingBottom: inputBottom ? 0 : 'env(safe-area-inset-bottom, 0px)',
           }}
         >
           <div
-            className="relative p-[5.5px] max-h-[150px] rounded-2xl overflow-y-auto"
+            className="relative p-[2px] max-h-[150px] rounded-2xl overflow-y-auto"
             style={{
               backgroundColor: '#FFFFFF',
               border: '1px solid #FFFFFF',
               boxShadow: 'none',
-              minHeight: '56px',
+              minHeight: '34px',
             }}
           >
             {visionConfig?.enabled && (
@@ -274,7 +274,7 @@ useEffect(() => {
 
             <Textarea
               className={`
-                block w-full px-2 pr-[118px] py-[7px] leading-5 max-h-none text-base text-gray-800 placeholder:text-gray-400 outline-none appearance-none resize-none bg-transparent
+                block w-full px-2 pr-[90px] py-[4px] leading-5 max-h-none text-base text-gray-800 placeholder:text-gray-400 outline-none appearance-none resize-none bg-transparent
                 ${visionConfig?.enabled && 'pl-12'}
               `}
               value={query}
@@ -284,8 +284,8 @@ useEffect(() => {
               autoSize
             />
 
-            <div className="absolute bottom-2 right-6 flex items-center h-8">
-              <div className={`${s.count} mr-3 h-5 leading-5 text-sm bg-gray-50 text-gray-500 px-2 rounded`}>
+            <div className="absolute bottom-1 right-3 flex items-center h-6">
+              <div className={`${s.count} mr-1 h-4 leading-4 text-xs bg-gray-50 text-gray-500 px-1 rounded`}>
                 {query.trim().length}
               </div>
               <Tooltip
@@ -298,7 +298,7 @@ useEffect(() => {
                 }
               >
                 <div
-                  className={`${s.sendBtn} w-8 h-8 cursor-pointer rounded-md`}
+                  className={`${s.sendBtn} w-6 h-6 cursor-pointer rounded-md`}
                   onClick={handleSend}
                 />
               </Tooltip>
@@ -311,6 +311,14 @@ useEffect(() => {
 }
 
 export default React.memo(Chat)
+
+
+
+
+
+
+
+
 
 
 
