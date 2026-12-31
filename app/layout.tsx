@@ -17,7 +17,7 @@ const LocaleLayout = async ({
 }) => {
   const locale = await getLocaleOnServer()
   return (
-    <html lang={locale ?? 'en'} className="h-full">
+    <html lang={locale ?? 'en'} className="h-full overflow-hidden overscroll-none">
       <head>
         <link rel="manifest" href="/manifest.json" />
         <link rel="apple-touch-icon" href="/icon-192.png" />
@@ -26,7 +26,7 @@ const LocaleLayout = async ({
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="theme-color" content="#ffffff" />
       </head>
-      <body className="h-full">
+      <body className="h-full overflow-hidden overscroll-none">
   <div
     aria-hidden="true"
     style={{
@@ -42,8 +42,8 @@ const LocaleLayout = async ({
       zIndex: 0,
     }}
   />
-  <div className="relative z-10 overflow-x-auto">
-          <div className="w-screen h-[100dvh] min-w-[300px]">
+  <div className="relative z-10 h-full overflow-hidden">
+          <div className="h-full w-full min-w-0">
             {children}
           </div>
         </div>
