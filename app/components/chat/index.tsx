@@ -276,10 +276,11 @@ useEffect(() => {
             <div className="flex min-w-0 items-center gap-1">
               <Textarea
                 className={`
-                  block w-0 min-w-0 flex-1 px-2 py-0 leading-5 max-h-none text-base text-gray-800 placeholder:text-gray-400 outline-none appearance-none resize-none bg-transparent
+                  block w-0 min-w-0 flex-1 px-2 py-0 leading-[1.5] max-h-none text-base text-gray-800 placeholder:text-gray-400 outline-none appearance-none resize-none bg-transparent
                   ${visionConfig?.enabled && 'pl-12'}
                 `}
                 value={query}
+                style={{ minHeight: '1.5em' }}
                 onChange={handleContentChange}
                 onFocus={() => setInputFocused(true)}
                 onBlur={() => setInputFocused(false)}
