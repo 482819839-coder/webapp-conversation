@@ -60,6 +60,7 @@ const Chat: FC<IChatProps> = ({
 
   const [query, setQuery] = React.useState('')
   const [inputBottom, setInputBottom] = React.useState(0)
+  const [inputFocused, setInputFocused] = React.useState(false)
   
 
 useEffect(() => {
@@ -73,7 +74,7 @@ useEffect(() => {
       window.innerHeight - viewport.height - viewport.offsetTop,
     )
 
-    setInputBottom(keyboardHeight > 150 ? keyboardHeight + 8 : 0)
+    setInputBottom(keyboardHeight > 150 ? keyboardHeight : 0)
   }
 
   viewport.addEventListener('resize', updateKeyboard)
@@ -225,10 +226,10 @@ useEffect(() => {
       </div>
       {!isHideSendInput && (
         <div
-          className="w-full shrink-0 rounded-t-2xl bg-white px-3.5 pt-1"
+          className="w-full shrink-0 rounded-t-2xl bg-white px-3.5 pt-0.5"
           style={{
             marginBottom: inputBottom ? inputBottom + 'px' : 0,
-            paddingBottom: inputBottom ? 0 : 'env(safe-area-inset-bottom, 0px)',
+            paddingBottom: inputFocused || inputBottom ? 0 : 'env(safe-area-inset-bottom, 0px)',
           }}
         >
           <div
@@ -272,36 +273,39 @@ useEffect(() => {
               </div>
             )}
 
-            <Textarea
-              className={`
-                block w-full px-2 pr-[76px] py-0 leading-5 max-h-none text-base text-gray-800 placeholder:text-gray-400 outline-none appearance-none resize-none bg-transparent
-                ${visionConfig?.enabled && 'pl-12'}
-              `}
-              value={query}
-              onChange={handleContentChange}
-              onKeyUp={handleKeyUp}
-              onKeyDown={handleKeyDown}
-              autoSize
-            />
-
-            <div className="absolute bottom-[2px] right-2 flex items-center h-5">
-              <div className={`${s.count} mr-1 h-4 leading-4 text-xs bg-gray-50 text-gray-500 px-1 rounded`}>
-                {query.trim().length}
+            <div className="flex min-w-0 items-center gap-1">
+              <Textarea
+                className={`
+                  block w-0 min-w-0 flex-1 px-2 py-0 leading-5 max-h-none text-base text-gray-800 placeholder:text-gray-400 outline-none appearance-none resize-none bg-transparent
+                  ${visionConfig?.enabled && 'pl-12'}
+                `}
+                value={query}
+                onChange={handleContentChange}
+                onFocus={() => setInputFocused(true)}
+                onBlur={() => setInputFocused(false)}
+                onKeyUp={handleKeyUp}
+                onKeyDown={handleKeyDown}
+                autoSize
+              />
+              <div className="mr-1 flex h-5 shrink-0 items-center">
+                <div className={`${s.count} mr-1 h-4 leading-4 text-xs bg-gray-50 text-gray-500 px-1 rounded`}>
+                  {query.trim().length}
+                </div>
+                <Tooltip
+                  selector="send-tip"
+                  htmlContent={
+                    <div>
+                      <div>{t('common.operation.send')} Enter</div>
+                      <div>{t('common.operation.lineBreak')} Shift Enter</div>
+                    </div>
+                  }
+                >
+                  <div
+                    className={`${s.sendBtn} w-5 h-5 cursor-pointer rounded-md`}
+                    onClick={handleSend}
+                  />
+                </Tooltip>
               </div>
-              <Tooltip
-                selector="send-tip"
-                htmlContent={
-                  <div>
-                    <div>{t('common.operation.send')} Enter</div>
-                    <div>{t('common.operation.lineBreak')} Shift Enter</div>
-                  </div>
-                }
-              >
-                <div
-                  className={`${s.sendBtn} w-5 h-5 cursor-pointer rounded-md`}
-                  onClick={handleSend}
-                />
-              </Tooltip>
             </div>
           </div>
         </div>
