@@ -641,7 +641,7 @@ const Main: FC<IMainProps> = () => {
   if (!APP_ID || !APP_INFO || !promptConfig) { return <Loading type='app' /> }
 
   return (
-    <div className={hasSetInputs ? 'relative isolate flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-transparent' : 'relative isolate min-h-[100dvh] bg-transparent'}>
+    <div className={hasSetInputs ? 'fixed inset-0 isolate flex min-h-0 flex-col overflow-hidden overscroll-none bg-transparent' : 'relative isolate h-full overflow-y-auto bg-transparent'}>
   
       {hasSetInputs && (
         <Header
@@ -698,6 +698,10 @@ const Main: FC<IMainProps> = () => {
 }
 
 export default React.memo(Main)
+
+
+
+
 
 
 
