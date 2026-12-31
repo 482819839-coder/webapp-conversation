@@ -655,12 +655,14 @@ const Main: FC<IMainProps> = () => {
   return (
     <div className='relative isolate min-h-[100dvh] bg-transparent'>
   
-      <Header
-        title={APP_INFO.title}
-        isMobile={isMobile}
-        onShowSideBar={showSidebar}
-        onCreateNewChat={() => handleConversationIdChange('-1')}
-      />
+      {hasSetInputs && (
+        <Header
+          title={APP_INFO.title}
+          isMobile={isMobile}
+          onShowSideBar={showSidebar}
+          onCreateNewChat={() => handleConversationIdChange('-1')}
+        />
+      )}
       <div className="relative flex overflow-hidden">
         {/* sidebar */}
         {!isMobile && renderSidebar()}
@@ -713,3 +715,4 @@ const Main: FC<IMainProps> = () => {
 }
 
 export default React.memo(Main)
+
