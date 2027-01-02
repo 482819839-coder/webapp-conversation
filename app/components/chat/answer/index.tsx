@@ -166,7 +166,12 @@ const Answer: FC<IAnswerProps> = ({
   return (
     <div key={id}>
       <div className="flex items-start">
-        <div className={`${s.answerIcon} w-10 h-10 shrink-0`}>
+        <div className="relative w-10 h-10 shrink-0">
+          <img
+            src="/icon-512.png"
+            alt=""
+            className="block h-full w-full rounded-full object-cover"
+          />
           {isResponding
             && (
               <div className={s.typeingIcon}>
